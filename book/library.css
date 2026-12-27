@@ -1,0 +1,234 @@
+/* The cover is available from the heading, keeping the text in view. */
+.bookWork .bkHeading,.bkActions,.bkControls,.bkTransport,.bkBottom,.bkPaging,.bkCaptions,.bkRating,.bkReady>div{display:flex;align-items:center;gap:12px;min-width:0}
+.bkHeading{min-height:100px;padding-block:20px;flex-wrap:wrap}
+.inBook #root #work h1,.inBook #root #work h2{margin:0;letter-spacing:0;font:680 19px/1.4 system-ui,"PingFang SC",sans-serif;color:var(--ink)}
+.inBook #root #work .bkHeading h1,.inBook #root #work .bkReview h2{display:flex;align-items:center;gap:10px}
+.inBook #root #work .bkHeading h1{font-size:26px;letter-spacing:.02em}
+.bkHeading h1 svg{color:var(--accent);width:29px;height:29px;stroke-width:2}
+.bkStats{color:#766e88;font-size:15px;margin-left:4px}
+.bkActions{margin-left:auto;gap:17px}
+.inBook #root #work button.bkMain{background:#6b49bc;border-color:#6541b6;color:white;padding:10px 17px;box-shadow:0 2px 3px #51318517}
+.inBook #root #work button.bkMain:hover{background:#56349f}
+.inBook #root #work button.bkMain:disabled{opacity:.5}
+.bkLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(322px,32%);gap:clamp(22px,2.35vw,33px);align-items:start}
+.bkShelf{min-width:0;position:relative}
+.bkVolume{padding:20px 29px 10px}
+.bkTitleBar{display:flex;gap:13px;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--rule)}
+.inBook #root #work .bkTitle{font:600 clamp(23px,2.25vw,29px)/1.22 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere;color:#2c2843}
+.inBook #root #work #changeTitle{padding:5px;min-height:32px;color:#67518f;background:#f6f3fd}
+#changeTitle svg{width:17px;height:17px}
+.inBook #root #work #seeCover{padding:0 0 0 2px;width:39px;height:50px;align-items:end;overflow:hidden;border-radius:3px 6px 6px 3px;background:linear-gradient(140deg,#c6e9f7,#8ec7ea);box-shadow:inset 3px 0 #5078a5,0 2px 3px #392e641c}
+#seeCover img{width:100%;height:70%;object-fit:cover;object-position:47% 93%;mask-image:linear-gradient(transparent,#000 25%)}
+.inBook #root #work #seeCover.bkArt{width:56px;height:62px;flex:none;background:#7250ae}
+#seeCover.bkArt img{height:100%;object-position:center;mask-image:none}
+.inBook #root #work #seeCover:hover{outline:2px solid #d5c5ee;outline-offset:2px}
+.inBook #mc .bkCover{width:min(100%,352px);margin:12px auto;border-radius:5px 13px 13px 5px;background:linear-gradient(150deg,#dff5f5,#86c8ea);box-shadow:0 5px 18px #27395922;overflow:hidden;display:grid;border-left:6px solid #456789}
+.inBook #mc .bkCover h3{padding:37px 20px 20px;font:650 32px/1.18 Georgia,serif;color:#173963;text-align:center;text-wrap:balance;overflow-wrap:anywhere;margin:0}
+.inBook #mc .bkCover img{width:100%;mask-image:linear-gradient(transparent,#000 16%)}
+.inBook #mc .bkCover img[src^="data:image/"]{display:block;mask-image:none}
+.bkPage{display:flex;flex-direction:column;min-width:0;padding-top:15px}
+#bookPage{
+ position:relative;height:clamp(260px,calc(100svh - 463px),420px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d1c9e1 transparent;
+ font:clamp(18px,1.68vw,21px)/1.68 Georgia,"Times New Roman",serif;white-space:pre-wrap;overflow-wrap:anywhere;
+ color:#302d43;text-align:left;padding:4px;overscroll-behavior:contain
+}
+#bookPage .bkSentence{cursor:pointer;border-radius:3px;padding-block:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#bookPage .bkSentence:hover{background:#f0eaf8}
+#bookPage .bkSentence.speaking{color:#47315e;background:#f0e6fc;box-shadow:0 0 0 2px #f0e6fc}
+#bookPage:focus-visible,.bkSentence:focus-visible{outline:2px solid #9b80c8;outline-offset:0}
+.bkPaging{justify-content:center;gap:8px;min-height:30px;margin-top:3px;color:#766989;font:500 14px/1.35 Georgia,serif}
+.inBook #root #work .bkPaging button{width:32px;min-height:30px;padding:2px}
+.inBook #root #work [hidden]{display:none!important}
+.bkVoiceChoice{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.inBook #root #work .bkVoiceChoice button{font-size:14px;min-height:36px;padding:6px 12px;background:white;border:1px solid #ddd5ec;border-radius:10px;color:#604890}
+.inBook #root #work .bkVoiceChoice button:hover{border-color:#966dcc}
+.inBook #root #work .bkVoiceChoice button[aria-pressed=true]{background:#efe9fc;border-color:#c3b0e7;color:#5931a8}
+#bookVoiceStatus{font-size:13px;line-height:1.6;color:#604e80;margin-left:4px;overflow-wrap:anywhere}
+.bkVoiceChoice:not([hidden])+.bkControls{margin-top:9px}
+.inBook #mc .bkVoiceConsent{color:#443b57;font:15px/1.6 system-ui,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+.bkVoiceConsent blockquote{max-height:29svh;overflow:auto;white-space:pre-wrap;overscroll-behavior:contain;background:#f7f5fc;border-radius:12px;font:17px/1.6 Georgia,serif;padding:14px 17px;margin:12px 0}
+.bkVoiceConsent small{color:#655c77;font-size:14px}
+.bkVoiceConsent .btns{margin-top:18px;justify-content:flex-end}
+.bkControls{
+ margin-top:16px;gap:17px;border:1px solid var(--rule);border-radius:16px;min-height:80px;
+ padding:13px 18px;background:white;box-shadow:0 3px 15px #25164c05
+}
+.bkTransport{gap:6px}
+.inBook #root .bkControls button{color:#574e72;width:36px;min-height:38px;padding:5px}
+.inBook #root .bkControls button:disabled{color:#b8b3c3}
+.inBook #root #bookPlay{width:49px;height:49px;border-radius:50%;background:#704ac3;color:white;box-shadow:0 4px 10px #603fa626}
+.inBook #root #bookPlay:hover{background:#5838a5}
+#bookPlay svg{width:24px;height:24px}
+#bookPlay:is([data-state="playing"],[data-state="loading"]) .bk-play,#bookPlay:not([data-state="playing"],[data-state="loading"]) .bk-pause{display:none}
+.bkProgress{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+.inBook #root #bookPosition{flex:1;width:100%;min-width:0;min-height:30px;cursor:pointer;margin:0;accent-color:#7651be;padding:0;box-shadow:none;border:0;background:transparent}
+#bookTime{color:#645e74;font:500 14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bkSpeed{position:relative;display:flex;align-items:center}
+.inBook #root #bookSpeed{
+ background:#f5f3fb;color:#51476c;border:0;appearance:none;border-radius:8px;padding:8px 25px 8px 10px;
+ font:600 14px/1.5 system-ui,sans-serif;cursor:pointer
+}
+.bkSpeed svg{position:absolute;pointer-events:none;right:6px;width:16px;color:#786998}
+.inBook #root #bookDownload{color:#605575}
+#bookDownload svg{width:22px;height:22px}
+.bkCaptions{margin-top:11px;justify-content:space-between;color:#746e84;font-size:13px;padding:0 4px;flex-wrap:wrap;gap:4px}
+.bkCaptions span{display:inline-flex;align-items:center;gap:6px}
+.bkCaptions svg{width:17px;height:17px}
+.bkReview{background:#fff;border-radius:18px;border:1px solid #e7e3ee;padding:19px 23px 17px;box-shadow:0 3px 14px #2e254807;min-width:0}
+.bkRating{justify-content:space-between}
+.bkReview h2 svg{color:#7b58be;width:22px;height:22px}
+.bkReview .bk-star{color:#dd912a;fill:#ffe7a6}
+#bookScore{font:700 33px/1.15 system-ui,sans-serif;color:#6946b4;letter-spacing:-.04em;white-space:nowrap}
+#bookScore small{font-size:16px;letter-spacing:0;color:#766b89;font-weight:550}
+.bkMeters{display:grid;grid-template-columns:1fr 1fr;gap:13px 19px;margin:18px 0 12px}
+.bkCriterion{display:flex;align-items:center;gap:8px;color:#41374f;font-size:14px;font-weight:550;min-width:0}
+.bkCriterion small{font-size:14px;font-variant-numeric:tabular-nums;color:#716781}
+.bkTrack{border-radius:12px;background:#eee9f6;height:6px;flex:1}
+.bkTrack i{display:block;height:100%;background:#9473d6;border-radius:12px}
+.inBook #root #work .bkNote{font-size:13px;line-height:1.55;margin:12px 0 0;color:#787187}
+.bkSuggestions{border-top:1px solid var(--rule);margin-top:17px;padding-top:16px}
+#bookTips{margin-top:7px}
+.inBook #root #work .bkTip{
+ display:flex;gap:10px;width:100%;align-items:flex-start;justify-content:flex-start;text-align:left;
+ border:0;white-space:normal;color:#332c49;font-size:15px;line-height:1.5;
+ padding:9px 3px;overflow-wrap:anywhere
+}
+.inBook #root #work .bkTip:hover{background:#faf8ff}
+.bkTip b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:650 14px/1 system-ui,sans-serif;flex:none;background:#efe9fb;color:#6a43b0}
+.bkTip strong{font-size:16px;font-weight:650}
+.bkAdvice{display:block;margin-top:3px;font-weight:400;line-height:1.5;color:#655f73}
+.inBook #root #work #decisionJump{gap:4px;color:var(--violet);padding-inline:8px}
+#decisionJump svg{width:16px}
+#bookDecision{
+ margin-top:22px;padding:20px 24px;border:1px solid #e4def2;border-radius:16px;background:white;
+ color:var(--ink);scroll-margin-block:16px
+}
+.bkDecisionRow,.bkDecisionActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bkDecisionRow{justify-content:space-between;gap:9px 15px}
+.inBook #root #work #decisionTitle{display:flex;align-items:center;gap:9px;font-size:17px}
+#decisionTitle svg{color:var(--accent)}
+#bookDecision small{font-size:14px;color:#6d637f}
+.bkDecisionOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin:14px 0}
+.bkDecisionOptions label{
+ display:flex;align-items:center;gap:9px;min-height:43px;padding:8px 12px;cursor:pointer;
+ color:#41384f;font-size:15px;border-radius:10px;background:#faf9fd;border:1px solid #f1edf7
+}
+.bkDecisionOptions label:hover{background:#f6f2ff;border-color:#ded3f6}
+.bkDecisionOptions label:has(:checked){color:#57329f;background:#f3eeff;border-color:#b8a4e8}
+.bkDecisionOptions input{accent-color:var(--violet);width:16px;height:16px;margin:0;flex:none;cursor:pointer}
+#decisionReason{
+ flex:1 1 250px;min-width:0;border:1px solid #ddd7ea;border-radius:9px;padding:9px 12px;
+ color:var(--ink);font:16px/1.5 system-ui,"PingFang SC",sans-serif
+}
+#decisionReason::placeholder{color:#776e89;font-size:15px}
+.bkDecisionText{min-width:0;flex:1 1 270px;overflow-wrap:anywhere}
+.bkDecisionText strong,.bkDecisionText span,.bkDecisionText small{display:block;margin-top:5px}
+.bkDecisionText strong{color:var(--violet);font-weight:600}
+.bkDecisionActions{margin-left:auto}
+.inBook #root #decisionEdit{background:#f4efff;color:var(--violet)}
+.inBook #root #decisionEdit:hover{background:#ebe1ff}
+.inBook #root #work #decisionConfirm:disabled{opacity:1;color:#706781;background:#f0ecf7;border-color:transparent}
+@media(max-width:920px){
+ .bkDecisionOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ #bookDecision{padding:16px}
+ .bkDecisionOptions{grid-template-columns:minmax(0,1fr);gap:6px}
+ .inBook #root #work #decisionTitle{align-items:flex-start;font-size:16px;gap:6px}
+ .inBook #root #work #decisionJump{font-size:14px;padding-inline:4px}
+ #decisionJump svg{display:none}
+ .bkDecisionRow{gap:8px}
+ .bkDecisionActions{gap:4px}
+}
+@media(max-width:400px){
+ .inBook #root #work #ownBook{padding-inline:7px}
+ .inBook #root #work .bkHeading h1,.bkHeading .bkActions{gap:5px}
+}
+.bkBottom{flex-wrap:wrap;margin-top:20px;padding:14px 0 0;border-top:1px solid #e4e0ed;gap:4px}
+.inBook #root #work .bkBottom button:where(:not(#gardenChip)){font-size:15px;color:#625873;min-height:40px;width:auto;padding:8px 12px}
+.inBook #root #work .bkBottom .toReflect{margin-left:auto;color:#6846b2;border-color:#d8cdf0;background:white}
+.inBook #root #work .bkBottom .bkEnd{color:white;background:#6c49b6;margin-left:8px}
+.inBook #root #work .bkBottom .bkEnd:hover{background:#57389d}
+.inBook #bookReflection{display:none;border:1px solid var(--rule);border-radius:16px;padding:24px;background:white;margin-top:16px}
+.inBook #bookReflection[open]{display:block}
+#bookReflection>summary{list-style:none;cursor:pointer;font-weight:650;color:var(--violet);margin-bottom:12px}
+#bookReflection>summary:after{content:'收起';float:right;font-size:14px}
+.inBook #root #reflection button{white-space:normal}
+.inBook #root #reflection button.primary{background:#6d4abc;color:white}
+.bkReady{padding:26px 36px 24px;border-radius:16px;border:1px solid var(--rule);background:white}
+.bkReady>div{justify-content:flex-end;border-top:1px solid var(--rule);padding-top:16px}
+.bkReady #wordCount{margin-right:auto}
+.bkReady small{font-size:14px;color:#726b83}
+.inBook #root .bkReady #draft{width:100%;margin:14px 0;background:repeating-linear-gradient(white 0 37px,#eeebf5 37px 38px) local;font:19px/38px Georgia,serif;min-height:clamp(228px,41svh,492px);border-radius:0}
+.inBook #root .bkReady #draft::placeholder{font:16px/38px system-ui,sans-serif}
+#finalTitle,#newBookName{font:600 20px/1.4 system-ui,sans-serif;color:var(--ink);border:0;background:white;border-bottom:1px solid var(--rule);width:100%;padding:8px 0}
+body.inBook #modal{border:none;box-shadow:0 12px 42px #23174135;background:white;color:var(--ink);border-radius:18px}
+body.inBook #modal #mt{font:650 21px/1.5 system-ui,sans-serif;color:var(--ink)}
+body.inBook #modal button{border-radius:8px}
+body.inBook #modal .primary{background:#6843b2;color:white;border:none;box-shadow:none}
+body.inBook #modal .historyLine{background:#f5f2fc}
+#renameBook .btns{margin-top:20px;justify-content:flex-end}
+.bookHistoryText{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(min-width:961px) and (max-width:1110px){
+ .bkLayout{gap:20px;grid-template-columns:minmax(0,1fr) 318px}
+ .bkReview{padding:18px 16px}.bkControls{gap:9px;padding-inline:12px}.bkMeters{gap:9px 15px}
+ .bkTransport{gap:3px}
+}
+@media(max-width:960px){
+ .bkLayout{grid-template-columns:minmax(0,1fr);gap:21px}
+ #bookPage{font-size:18px}
+ .bkReview{padding:21px 25px}
+ .bkControls{gap:10px}
+ .bkMeters{grid-template-columns:repeat(4,1fr);gap:20px}
+ .bkHeading{min-height:78px}
+}
+@media(max-width:700px){
+ .bkMeters{grid-template-columns:1fr 1fr;gap:10px 20px}
+ .bkReview{padding:17px}
+ .bkHeading{gap:7px;min-height:auto;padding-block:13px}
+ .inBook #root #work .bkHeading h1{font-size:21px}
+ .bkHeading h1 svg{width:23px}
+ .bkStats{font-size:13px}
+ .bkActions{gap:6px}
+ .inBook #root #work #ownBook{font-size:14px;min-height:36px;padding:6px 10px}
+ .bkControls{gap:7px;padding:10px 9px;margin-top:13px;min-height:67px}
+ .bkTransport{gap:0}.bkProgress{flex-direction:column;gap:0}
+ #bookTime{font-size:12px}
+ .bkBottom{flex-wrap:wrap}
+ .inBook #root #work .bkBottom button:where(:not(#gardenChip)){font-size:14px;padding:7px 9px;gap:4px}
+ .inBook #root #work .bkBottom svg{display:none}
+ .bkReady{padding:18px}.bkReady>div{flex-wrap:wrap;gap:6px}
+ .bkReady small{display:block;margin-top:12px}
+ .inBook #root #work .bkReady button{padding-inline:10px;font-size:14px}
+}
+@media(max-width:600px){
+ .bkVolume{padding:15px 17px 7px}
+ .bkTitleBar{gap:9px;padding-bottom:13px}
+ .inBook #root #work .bkTitle{font-size:21px}
+ .inBook #root #work #seeCover{width:33px;height:44px}
+ .bkPage{padding-top:10px}
+ .inBook #root #work .bkBottom #gardenChip .greenText{display:none}
+ #bookPage{height:clamp(225px,37svh,330px);font-size:18px}
+ .bkControls{position:sticky;bottom:6px;z-index:2;box-shadow:0 3px 10px #46395913}
+ .inBook #root .bkControls button{width:30px;min-height:38px;padding:3px}
+ .inBook #root #bookPlay{width:42px;height:42px}
+ .inBook #root #bookSpeed{padding:6px 16px 6px 5px}
+ .bkSpeed svg{right:2px;width:13px}
+ .bkCaptions{font-size:12px}
+ .bkBottom{justify-content:space-between;gap:3px}
+ .inBook #root #work .bkBottom button:where(:not(#gardenChip)){padding-inline:6px;margin-left:0}
+ .inBook #root #work .bkBottom #gardenChip{padding-inline:3px}
+ .inBook #root #work .bkBottom :is(.bkEnd,.toReflect){margin-left:0}
+ .bkStats{display:none}
+}
+@media(max-width:375px){
+ .bkControls{gap:4px;padding-inline:6px}
+ .inBook #root .bkControls button{width:27px}
+ .bkProgress{min-width:62px}
+ #bookTime{font-size:12px}
+ .bkReview{padding:15px}
+ .bkProgress{min-width:52px}
+ .inBook #root #work .bkBottom button:where(:not(#gardenChip)){padding-inline:6px}
+ .bkHeading{gap:4px}
+ .inBook #root #work .bkHeading h1{font-size:18px;gap:5px}
+}

@@ -1,0 +1,57 @@
+/* Keep the controls outside the picture and the Chinese captions. */
+body:has(> #root:empty){background:#fff3e2}
+body:has(> #root:empty)>:is(header,.trial-mobile){visibility:hidden}
+html:has(#movie[open]){overflow:hidden}
+#movie:has(.introScreen),#movie::backdrop{background:#17142a}
+.introScreen{
+ --bar:clamp(62px,8dvh,82px);
+ height:100%;width:100%;color:#faf9ff;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 48% 20%,#322854,#151226 88%);
+ padding-bottom:env(safe-area-inset-bottom,0px)
+}
+.introPicture,.introBar{width:min(100%,calc((100dvh - var(--bar) - env(safe-area-inset-bottom,0px))*16/9))}
+.introPicture{position:relative;aspect-ratio:16/9;max-height:calc(100% - var(--bar));background:#151225}
+#introFilm{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
+.introBar{display:flex;align-items:center;gap:clamp(10px,1.6vw,30px);height:var(--bar);padding:0 clamp(12px,2.2vw,32px);background:#1b182f}
+.introScreen button{color:inherit;border:0;font:600 15px/1.2 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;white-space:nowrap;padding:0 12px;border-radius:12px;touch-action:manipulation}
+.introScreen button:hover{background:#ffffff1a}
+#movie .introScreen :focus-visible{outline:3px solid #ffdd8c;outline-offset:1px}
+#introPlay{width:42px;border-radius:50%}
+#introPlay[data-paused=true] .whenPlaying,#introPlay:not([data-paused=true]) .whenPaused,
+#introVoice[data-muted=true] .whenAudible,#introVoice[data-muted=false] .whenSilent,
+#introResume[hidden]{display:none}
+#introResume{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#23194cea;box-shadow:0 3px 18px #130d3433;padding:14px 22px;border:1px solid #ffffff5c;font-size:17px}
+#introVoice{background:#383258}
+#introSkip{background:#efeaff;color:#392574;padding:0 18px}
+#introSkip:hover{background:white}
+#introVoice:hover,#introResume:hover{background:#504380}
+#introClock{font:500 14px/1.3 system-ui,sans-serif;color:#e7e3fc;font-variant-numeric:tabular-nums;white-space:nowrap}
+#introSeek{
+ appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;flex:1;min-width:30px;width:100%;height:30px;cursor:pointer;
+ background:linear-gradient(to right,#c2a7ff var(--watched,0%),#514c69 var(--watched,0%)) center / 100% 4px no-repeat
+}
+#introSeek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#e7dfff}
+#introSeek::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#e7dfff;border:0}
+@media(max-width:650px),(max-height:475px){
+ .introScreen{--bar:52px}
+ .introBar{gap:9px;padding:0 10px}
+ .introScreen button,#introSkip{font-size:13px;padding:0 9px;gap:5px;min-height:36px;border-radius:8px}
+ #introPlay{width:34px;padding:0}
+ #introClock{font-size:12px}
+}
+@media(max-width:500px) and (orientation:portrait){
+ .introScreen{--bar:84px}
+ .introBar{display:grid;grid-template-columns:auto auto 1fr auto;gap:0 8px;padding:0 10px 10px}
+ #introSeek{grid-area:1/1/2/-1}
+ #introClock{text-align:center}
+}
+@media(max-width:360px){#introSkip svg,#introVoice svg{display:none}}
+@media(max-aspect-ratio:1/1){
+ .introPicture{box-shadow:0 0 44px #09081e66}
+}
+
+.introScreen.buffering .introPicture::after{
+ content:'正在缓冲…';position:absolute;top:12px;left:12px;pointer-events:none;
+ background:#23194cde;color:white;border-radius:10px;padding:7px 12px;font-size:14px
+}

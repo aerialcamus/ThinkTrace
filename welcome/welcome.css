@@ -1,0 +1,112 @@
+@font-face{font-family:TraceSerif;src:url(serif.woff) format("woff");font-weight:700;font-display:swap}
+#introWelcome[hidden],#welcomeNotice:empty{display:none}
+#introWelcome{
+ position:absolute;inset:0;z-index:3;overflow:hidden;isolation:isolate;outline:none;
+ display:flex;align-items:center;background:#fff2df;color:#332542;
+ --purple:#623ca2;--ink:#322644;--serif:TraceSerif,"Songti SC","Noto Serif CJK SC",serif;
+ --title:min(6.4vw,12.4dvh);--indent:7.2%;
+}
+#introWelcome:before{
+ content:"";position:absolute;inset:-6%;z-index:-2;
+ background:url(teacher.webp) center / cover;filter:blur(30px);opacity:.42
+}
+.welcomeScene{
+ position:absolute;z-index:-1;top:50%;right:0;transform:translateY(-50%);
+ width:100%;aspect-ratio:1672/941;pointer-events:none;user-select:none
+}
+.welcomeScene img,.inkGlow{position:absolute;inset:0;width:100%;height:100%}
+.inkTrace{stroke-dasharray:14 86;animation:writeLight 5.6s ease-in-out infinite}
+.bloomLight{animation:warmLight 5.6s ease-in-out infinite}
+.inkStars use{filter:drop-shadow(0 0 5px #ffad1f);animation:kindle 5.6s ease-in-out infinite;opacity:0}
+.inkStars use:nth-child(2){animation-delay:.44s}
+.inkStars use:nth-child(3){animation-delay:.8s}
+.inkStars use:nth-child(4){animation-delay:1.2s}
+.inkStars use:nth-child(5){animation-delay:1.8s}
+.inkStars use:nth-child(6){animation-delay:1.56s}
+@keyframes writeLight{0%{opacity:0;stroke-dashoffset:14}12%,50%{opacity:1}58%,100%{opacity:0;stroke-dashoffset:-86}}
+@keyframes warmLight{0%,32%,89%,100%{opacity:.04}55%{opacity:.76}}
+@keyframes kindle{0%,11%,34%,100%{opacity:0;transform:translateY(5px)}21%{opacity:1;transform:translateY(0)}33%{opacity:0;transform:translateY(-7px)}}
+.welcomeCopy{position:relative;flex:none;margin-left:var(--indent);font-size:var(--title);padding-bottom:.1em}
+.wMark{display:flex;align-items:center;gap:.32em;color:#62409b;font:700 .31em/1 var(--serif);letter-spacing:-.025em}
+.wMark svg{display:block;width:1.47em;height:1.47em}
+#welcomeName{
+ margin:.19em 0 0 -.035em;font:700 1em/1.22 var(--serif);
+ position:relative;letter-spacing:.025em;white-space:nowrap;color:var(--ink);width:4.1em
+}
+#welcomeName svg{width:101%;display:block;margin-top:-.06em;overflow:visible}
+#welcomeName path{stroke-dasharray:100;animation:underlineName 1.25s ease-out both}
+#welcomeName path+path{animation-delay:.14s}
+@keyframes underlineName{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+#welcomeQuestion{font:700 .424em/1.5 var(--serif);letter-spacing:.018em;margin:.92em 0 0;color:#412e4c}
+#welcomeQuestion span{color:var(--purple)}
+.welcomeActions{margin-top:.58em;display:flex;align-items:center;flex-direction:column;width:max-content;gap:.085em}
+.welcomeActions button{display:flex;align-items:center;justify-content:center;gap:.65em;white-space:nowrap;border:0;cursor:pointer;touch-action:manipulation;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+#welcomeStart{
+ color:white;background:linear-gradient(105deg,#6340a5,#7950ba);letter-spacing:.04em;
+ padding:0 1.42em;min-height:max(48px,3.02em);border-radius:99px;font-size:clamp(16px,.246em,34px);font-weight:650;
+ box-shadow:0 .35em 1em -.25em #48216d55,0 1px 1px #4b276131,inset 0 1px #ffffff32;
+ transition:transform .2s,box-shadow .2s
+}
+#welcomeStart small{font:500 .8em/1.1 system-ui;color:#f2eaff;padding-left:.88em;border-left:1px solid #ffffff65;letter-spacing:.02em}
+#welcomeStart svg{width:.96em;height:.96em}
+#welcomeSkip{font-size:clamp(14px,.193em,26px);color:#523e69;background:none;min-height:44px;padding:.54em .25em;font-weight:550;gap:.42em}
+#welcomeSkip svg{width:1.2em;height:1.2em;transition:transform .22s}
+#welcomeStart:hover{transform:translateY(-2px);box-shadow:0 .5em 1.15em -.25em #48216d70}
+#welcomeSkip:hover{color:#61369f}
+#welcomeSkip:hover svg{transform:translateX(.24em)}
+#welcomeStart:active{transform:translateY(1px)}
+#movie .welcomeActions button:focus-visible{outline:3px solid #7653ae;outline-offset:4px}
+#welcomeNotice{font:500 14px/1.45 system-ui;max-width:min(25vw,360px);color:#703236}
+@media(max-aspect-ratio:1776/1000){
+ .welcomeScene{mask-image:linear-gradient(to bottom,transparent,#000 5%,#000 95%,transparent)}
+}
+@media(min-aspect-ratio:148/100) and (max-aspect-ratio:1776/1000){
+ .welcomeScene{width:min(108%,177.69dvh);right:max(-4.6%,calc(57.5% - 102.17dvh));mask-image:linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent)}
+}
+@media(min-aspect-ratio:164/100) and (max-aspect-ratio:1776/1000){
+ .welcomeScene{mask-image:none}
+}
+@media(min-aspect-ratio:19/10){
+ .welcomeScene{width:184dvh;right:calc(50% - 92dvh);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 96%,transparent)}
+ #introWelcome{--indent:calc(50% - 78dvh)}
+}
+@media(max-aspect-ratio:144/100) and (min-aspect-ratio:1/1){
+ #introWelcome{--title:6.65vw;--indent:6.5%}
+ .welcomeScene{width:107%;right:-3%;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent)}
+ .welcomeActions{margin-top:.52em}
+}
+@media(max-aspect-ratio:1/1){
+ #introWelcome{
+  --artHeight:min(56dvh,82vw);--title:min(12.1vw,7.7dvh);--indent:0;
+  display:block;overflow-y:auto;overflow-x:hidden;background:#fff4e7
+ }
+ #introWelcome:before{inset:0;filter:none;opacity:.14;background-position:5% 50%;background-size:auto 118%}
+ .welcomeScene{top:0;right:-2%;width:calc(var(--artHeight)*1672/941);transform:none;mask-image:linear-gradient(#000 81%,transparent 100%)}
+ .welcomeCopy{margin-top:calc(var(--artHeight) - .14em);display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .25em max(env(safe-area-inset-bottom),.2em)}
+ .wMark{font-size:clamp(15px,.34em,26px)}
+ #welcomeName{margin:.12em 0 0}
+ #welcomeName svg{height:.18em}
+ #welcomeQuestion{margin:.7em 0 0;font-size:clamp(17px,.397em,30px);line-height:1.55}
+ #welcomeQuestion br{display:none}
+ .welcomeActions{margin-top:.55em;gap:.03em}
+ #welcomeStart{font-size:clamp(17px,.33em,25px);min-width:12em}
+ #welcomeSkip{font-size:clamp(14px,.273em,21px)}
+ #welcomeNotice{max-width:80vw}
+}
+@media(max-aspect-ratio:55/100){
+ .welcomeCopy{margin-top:var(--artHeight);min-height:calc(96dvh - var(--artHeight));justify-content:center}
+ #welcomeQuestion{font-size:.46em;margin-top:.9em}
+ #welcomeQuestion br{display:block}
+ .welcomeActions{margin-top:.67em}
+}
+@media(orientation:landscape) and (max-height:515px){
+ #introWelcome{--title:min(6.3vw,11.4dvh);--indent:6.5%}
+ .welcomeActions{margin-top:.4em;gap:0}
+ #welcomeStart{font-size:clamp(13px,.315em,17px);min-height:40px;padding:0 1em}
+ #welcomeSkip{font-size:clamp(12px,.295em,16px);min-height:38px}
+ #welcomeQuestion{margin-top:.6em}
+}
+@media(prefers-reduced-motion:reduce){
+ #introWelcome *,#introWelcome *:before{animation:none!important;transition:none!important}
+ .bloomLight{opacity:.17}.inkTrace{opacity:0}
+}

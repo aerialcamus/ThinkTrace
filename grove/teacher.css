@@ -1,0 +1,127 @@
+/* The observation page shares the student studio's quiet reading palette. */
+body.observing{
+ min-height:100svh;background:#f8f7fc;color:#2d2843;--line:#e6e3ee;--mut:#6e6883;
+ --violet:#6946bd;--lav:#f1edfc;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif
+}
+body.observing [hidden]{display:none!important}
+body.observing header{
+ width:100%;max-width:none;min-height:74px;height:auto;gap:20px;flex-wrap:wrap;
+ padding:14px max(calc((100% - 1080px)/2),4.5%);border-bottom:1px solid var(--line);background:white
+}
+body.observing header .brand{display:flex;align-items:center;color:#332558;font-size:22px;letter-spacing:.05em}
+body.observing header .brand>svg{width:35px;height:35px}
+body.observing header .brand small,body.observing .tt-brand,body.observing .tt-loc{display:none}
+body.observing header nav,body.observing #teacherModes{padding:4px;border-radius:12px;gap:2px;background:#f4f2fa}
+body.observing header :is(nav,#teacherModes) button{
+ display:inline-flex;align-items:center;gap:6px;padding:7px 16px;min-height:36px;
+ border-radius:9px;color:#69627c;white-space:nowrap;font:550 14px/1.4 system-ui,sans-serif
+}
+body.observing header :is(nav,#teacherModes) button[aria-pressed=true]{
+ color:#6942b2;font-weight:650;background:#fff;box-shadow:0 1px 4px #3426481c
+}
+body.observing #root{width:min(1080px,91%);max-width:1080px;margin:26px auto 0;padding-bottom:24px}
+
+.observing header .headerActions{display:none}
+.observing header nav,.observing #teacherModes{display:flex;align-items:center;position:static;transform:none;margin:0}
+.observing #root{overflow:visible}
+#observatory{--quiet:#68617c;--grape:#56349d;--edge:#e6e2f0;overflow-wrap:anywhere}
+#observatory :is(h1,h2,h3,p,blockquote,ol){margin:0;letter-spacing:normal}
+#observatory h1{font:730 clamp(24px,2.5vw,29px)/1.35 system-ui,sans-serif;letter-spacing:.02em}
+#observatory h1 small{font:600 13px/1 system-ui;color:#8068b4;letter-spacing:.04em;vertical-align:middle}
+#observatory .tt-bridge{background:#f1f8f6;border-radius:12px;padding:13px 17px;margin-top:18px}
+#observatory .tt-bridge h3{font-size:14px;color:#246557}
+#observatory .tt-bridge p{font-size:14px;color:#34584f;margin-top:5px}
+#observatory h2{display:flex;align-items:center;gap:8px;color:#302947;font-size:19px;line-height:1.5;font-weight:680}
+#observatory h2>svg{color:var(--violet);width:21px;height:21px}
+#observatory h3{font-size:15px;line-height:1.6;font-weight:640}
+#observatory small{color:var(--quiet);font-size:13px;font-weight:450}
+#observatory p{font:400 15px/1.75 system-ui,"PingFang SC",sans-serif;color:#56506b;white-space:pre-line}
+#observatory .tt-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:19px}
+#observatory .tt-heading p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;color:var(--quiet);margin-top:4px;font-size:14px}
+#observatory .tt-pick{display:flex;flex-wrap:wrap;gap:3px;border:1px solid var(--edge);border-radius:13px;padding:8px 14px;background:white;font-size:14px;color:#564970;max-width:48%}
+#observatory .tt-pick:has(button){padding:4px}
+#observatory .tt-pick button{font-size:14px;white-space:normal}
+#observatory .tt-pick [aria-pressed=true],#observatory .tt-action{background:#6946bf;color:white}
+#observatory .tt-action{padding:10px 18px;margin-top:18px}
+#observatory .tt-action:hover{background:#5631a1}
+#observatory .tt-lead{display:flex;align-items:center;justify-content:space-between;padding:24px 30px;gap:10px;overflow:hidden;border-radius:22px;border:1px solid #e2dbf9;background:linear-gradient(113deg,#f3efff 20%,#ede9ff 70%,#e9eefc)}
+#observatory .tt-copy{min-width:0;flex:1}
+#observatory .tt-lead img{width:27%;height:auto;max-height:206px;object-fit:contain}
+#observatory .tt-kicker{display:flex;align-items:center;gap:8px;color:var(--grape);font-size:14px;font-weight:650}
+#observatory .tt-lead h2{font-size:clamp(21px,2.1vw,25px);font-weight:700;margin:7px 0 10px;color:#30204e;text-wrap:pretty}
+#observatory .tt-quote{display:block;white-space:normal;background:none;border:0;padding:0;font:17px/1.5 Georgia,"Times New Roman",serif;color:#423852}
+#observatory .tt-quote mark{color:#4f3291;background:#efeafd;border-radius:4px;padding:1px 2px}
+#observatory .tt-copy .tt-quote{display:flex;align-items:baseline;gap:12px;padding:10px 14px;margin:9px 0 11px;background:#ffffffb5;border-radius:11px;color:#302a45;font-size:18px}
+#observatory .tt-copy .tt-quote small{flex:none;font:550 13px/1.6 system-ui,sans-serif;color:#674c9b}
+#observatory .tt-copy mark{background:linear-gradient(transparent 61%,#ffe6a9 61%);color:#422078}
+#observatory .tt-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+#observatory .tt-solo{grid-template-columns:1fr}
+#observatory .tt-panel,#observatory .tt-details{background:white;border-radius:20px;border:1px solid var(--edge);padding:22px 25px;box-shadow:0 5px 16px #4e367804}
+#observatory .tt-caption{font-size:13px;color:var(--quiet);margin-top:6px}
+#observatory ol{list-style:none;padding:0}
+#observatory .tt-path ol{margin-top:18px}
+#observatory .tt-point{position:relative;padding:0 0 19px 26px}
+#observatory .tt-point::before{content:"";position:absolute;left:5px;top:13px;bottom:-10px;width:1.5px;background:#ded7f3}
+#observatory .tt-point::after{content:"";position:absolute;left:1px;top:8px;width:9px;height:9px;border:2.5px solid white;box-shadow:0 0 0 1px #d3c9ec;border-radius:50%;background:#9275d6;box-sizing:border-box}
+#observatory .tt-point:last-child{padding-bottom:0}
+#observatory .tt-point:last-child:before{display:none}
+#observatory .tt-own:after{background:#208574;box-shadow:0 0 0 1px #9acfc3}
+#observatory .tt-point-head{display:flex;gap:4px 9px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+#observatory .tt-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:#f3effd;color:#6242a7;font:550 12px/1.65 system-ui,sans-serif}
+#observatory .tt-revise .tt-tag{background:#f0f2f8;color:#5b5772}
+#observatory .tt-own .tt-tag{background:#e3f6f1;color:#246954}
+#observatory .tt-own p{color:#24554b}
+#observatory .tt-link{display:inline-flex;align-items:center;gap:6px;padding:5px 3px;margin-left:-3px;font-size:14px;color:#6542ae;border-radius:6px;font-weight:560}
+#observatory .tt-link:hover{background:#ede5fc}
+#observatory .tt-ask{background:#f5f2fe;border-radius:14px;padding:16px 18px 11px;margin:16px 0 17px}
+#observatory .tt-ask h3,#observatory .tt-other small{font-weight:600;font-size:13px;color:var(--violet)}
+#observatory .tt-ask p{font:620 18px/1.65 system-ui,sans-serif;margin:6px 0;color:#39295e;text-wrap:pretty}
+#observatory .tt-teach h3+p{margin-top:5px}
+#observatory .tt-other{border-top:1px solid #ebe8f4;padding-top:16px;margin-top:16px}
+#observatory .tt-other h3{font-size:16px;margin-top:4px}
+#observatory .tt-details{margin-top:18px;padding-bottom:9px}
+#observatory .tt-details h2{margin-bottom:12px}
+#observatory .tt-details details{border-top:1px solid #ece9f4;padding:0;scroll-margin-top:16px}
+#observatory .tt-details summary{display:list-item;list-style:revert;font-size:15px;font-weight:550;cursor:pointer;color:#504668;padding:13px 0}
+#observatory .tt-details summary::marker{color:#8771bc;font-size:13px}
+#observatory .tt-details summary small{margin-left:10px}
+#observatory .tt-details summary:hover{color:#633aad}
+#observatory .tt-inside{padding:0 0 18px 15px;line-height:1.75;font-size:15px}
+#observatory .tt-inside h3,#observatory .tt-inside li,#observatory .tt-log{padding:10px 0 4px}
+#observatory .tt-inside blockquote{border:0;border-radius:10px;background:#f8f7fc;white-space:pre-line;padding:12px 20px;font:17px/1.65 Georgia,serif;color:#342c48}
+#observatory .tt-inside mark{background:#ffefc7;color:inherit}
+#observatory .tt-event{font-size:15px;margin:4px 0;color:#413759}
+#observatory .tt-event b{font-size:13px;color:#65607a;margin-right:8px}
+#observatory .tt-event [lang=en]{font:17px/1.5 Georgia,serif;white-space:pre-wrap}
+#observatory .tt-arr{color:#7853be}
+#observatory .tt-source{margin:16px auto;text-align:center;color:var(--quiet);font-size:13px}
+@media(max-width:830px){
+ .observing header{gap:10px!important}
+ .observing header .brand{font-size:18px!important}
+ body.observing header :is(nav,#teacherModes) button{padding:7px 11px}
+ #observatory .tt-columns{grid-template-columns:1fr}
+ #observatory .tt-lead{padding:20px 22px}
+ #observatory .tt-copy .tt-quote{display:block}
+ #observatory .tt-copy .tt-quote small{display:block;margin-bottom:2px}
+}
+@media(max-width:670px){
+ body.observing header{padding:10px 4%;min-height:60px}
+ body.observing header .brand{display:none}
+ body.observing #root{margin-top:18px;width:92%}
+ #observatory .tt-heading{flex-wrap:wrap;align-items:flex-start;gap:8px;margin-bottom:14px}
+ #observatory .tt-pick{max-width:100%;padding:5px 9px;font-size:13px}
+ #observatory .tt-lead img{display:none}
+ #observatory .tt-columns{gap:12px;margin-top:12px}
+ #observatory .tt-lead,#observatory .tt-panel,#observatory .tt-details{border-radius:16px;padding:17px}
+ #observatory .tt-details{padding-bottom:5px;margin-top:12px}
+ #observatory .tt-point{padding-left:21px}
+ #observatory .tt-ask{padding:14px 15px 10px}
+ #observatory .tt-inside{padding-left:0}
+}
+@media(max-width:460px){
+ body.observing header nav button svg{display:none}
+ body.observing header :is(nav,#teacherModes) button{padding:7px 8px;font-size:13px}
+}
+@media(max-width:355px){
+ body.observing header :is(nav,#teacherModes) button{padding:7px 5px;font-size:12px}
+}

@@ -1,0 +1,40 @@
+.studioLinks{display:flex;gap:8px;align-items:center;justify-self:end}
+.inStudio #root #localMode{font-size:14px;padding:6px 9px;color:#6345a6;background:#f2eefb;border:1px solid #e2dbf5;min-height:37px}
+@media(min-width:741px) and (max-width:935px){
+ .inStudio .studioBar:has(#localMode){grid-template-columns:auto 1fr auto;gap:8px}
+ .inStudio #root .studioLinks:has(#localMode) #toTown{padding-inline:6px}
+ .inStudio .studioBar:has(#localMode) .studioSteps i{width:10px}
+ .inStudio .studioBar:has(#localMode) .studioBrand{font-size:17px}
+}
+@media(max-width:540px){
+ .inStudio .studioBar:has(#localMode){padding-inline:3%}
+ .studioLinks{gap:5px}
+ .inStudio #root #localMode{padding-inline:7px;font-size:14px}
+ .inStudio #root .studioLinks:has(#localMode) #toTown{padding-inline:6px;font-size:14px}
+ .inStudio .studioBar:has(#localMode) .studioBrand{font-size:16px;gap:4px}
+ .inStudio .studioBar:has(#localMode) .studioBrand svg{width:25px}
+}
+@media(max-width:370px){.studioLinks:has(#localMode) #toTown svg{display:none}}
+
+#observatory #localMode{vertical-align:middle;font-size:13px;padding:5px 10px;color:#6345a6;background:white;border:1px solid #e2dbf5;margin-left:5px}
+.inStudio .studioBar:has(#localMode){grid-template-columns:auto 1fr auto}
+.inStudio .studioBar:has(#localMode) .studioSteps{justify-self:center}
+@media(min-width:741px) and (max-width:980px){
+ .inStudio .studioBar:has(#localMode){width:96%;gap:5px}
+ .inStudio .studioBar:has(#localMode) .studioSteps{gap:0}
+ .inStudio .studioBar:has(#localMode) .studioSteps i{width:8px}
+ .inStudio .studioBar:has(#localMode) .studioSteps button{gap:4px;padding-inline:4px;font-size:14px}
+ .inStudio .studioBar:has(#localMode) #toTown svg{display:none}
+}
+@media(max-width:740px){
+ .inStudio .studioBar:has(#localMode){grid-template-columns:1fr auto}
+ .inStudio .studioBar:has(#localMode) .studioSteps{justify-self:stretch}
+}
+@media(max-width:485px){
+ .inStudio .studioBar:has(#localMode) #toTown svg{display:none}
+ .inStudio #root .studioBar:has(#localMode) :is(#localMode,#teacherView,#toTown){font-size:13px;padding-inline:5px}
+}
+@media(max-width:372px){
+ .inStudio .studioBar:has(#localMode) .studioBrand svg{display:none}
+ .inStudio #root .studioBar:has(#localMode) :is(#localMode,#teacherView,#toTown){font-size:12px;padding-inline:4px}
+}

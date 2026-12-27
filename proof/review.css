@@ -1,0 +1,106 @@
+/* The manuscript and change list share a calm, legible writing surface. */
+.inReview #root #work{
+ --rose:#ac3939;--green:#22684b;
+ display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);
+ gap:0 22px;align-items:stretch
+}
+.inReview #work .studioSheet{padding:20px 25px;min-width:0}
+.proofHeadline,.ledgerHead,.proofLine,.proofMeta,.proofControls{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0
+}
+.inReview #work .proofHeadline,.inReview #work .ledgerHead{min-height:44px}
+.inReview #root #proofRun.primary,.inReview #root #proofRun.outline{padding:9px 16px;min-height:41px;font-size:15px}
+.inReview #root #work .outline{background:#fff;border:1px solid #ddd8eb;color:#5f5179}
+.inReview #root #work .outline:hover{background:#f5f2fd;color:#6042ab}
+.inReview #root #work .proofFoot #proofFinish{background:#6e49bf;color:white;border-color:#6846bb}
+.inReview #root #work .proofFoot #proofFinish:hover{background:#5b37a8}
+.inReview #root #work .proofFoot .outline:not(#proofFinish){margin-left:auto;min-height:45px;padding:9px 19px}
+.proofFoot{grid-column:1/-1}
+.proofControls{justify-content:flex-start;flex-wrap:wrap;min-height:40px;gap:3px;margin:8px 0 11px}
+.inReview #root #work .proofControls button,.inReview #root #work .proofMeta button{
+ background:none;font-size:14px;color:#635878;min-height:34px;padding:5px 9px;gap:4px
+}
+.inReview #root #work .proofControls [aria-pressed=true]{background:#f0ecfc;color:#5c36aa}
+.inReview #root #work :is(.proofControls,.proofMeta) button:hover{background:#f5f2fd;color:#5f39a9}
+.inReview #root #work .proofControls [data-action=edit]{margin-left:auto;color:var(--violet)}
+.inReview #root #work .proofMeta #openWords{color:var(--violet)}
+.proofHint,#proofStatus{font-size:15px;color:#716983;line-height:1.55}
+.proofPaper{display:flex;flex:1;min-width:0}
+.inReview #root #work .proofPaper :is(#draft,#markPaper){
+ width:100%;flex:1;min-width:0;min-height:262px;height:clamp(262px,calc(100svh - 505px),505px);
+ border:0;border-radius:0;border-block:1px solid var(--rule);margin:0;padding:12px 4px;
+ overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;resize:vertical;color:#2a2739;
+ font:400 20px/38px Georgia,"Times New Roman",serif;letter-spacing:.005em;
+ background:repeating-linear-gradient(transparent 0 37px,#edeaf4 37px 38px) local;background-origin:content-box;
+ scrollbar-width:thin;scrollbar-color:#d2cbe4 transparent
+}
+.inReview #root #work .proofPaper #draft::placeholder{font:400 16px/38px system-ui,sans-serif;color:#857f97}
+.inReview #root #work .proofPaper :is(#draft,#markPaper):focus{outline:0;border-color:#a491cc}
+.inReview #root #work button.proofMark{
+ display:inline;vertical-align:baseline;padding:2px 0;min-height:0;font:inherit;
+ white-space:normal;overflow-wrap:anywhere;border:none;border-radius:5px;letter-spacing:inherit;
+ color:inherit;background:#f6f2fb
+}
+.inReview #root #work .proofMark:is(.isPicked,:hover){background:#eee7fc;box-shadow:0 0 0 2px #d3c4f5}
+.proofMark sup{font:650 12px/1 system-ui,sans-serif;vertical-align:super;color:#6c46b6;margin-inline:2px}
+.proofMark del,.oldWord{color:var(--rose);text-decoration:line-through;text-decoration-thickness:1.5px}
+.proofMark ins,.newWord{color:var(--green);text-decoration:none;font-weight:600}
+.proofMark ins{margin-left:4px}
+.proofMark.pending span{color:#94394b;text-decoration:underline wavy #d07574 1.4px;text-underline-offset:5px}
+.proofMark.advice span{color:#584685;text-decoration:underline dashed #7d63ba 1.5px;text-underline-offset:5px}
+.proofJump small{font-size:13px;color:#6546a4}
+.proofMeta{gap:3px;margin:10px 0;flex-wrap:wrap}
+.inReview #root #work #wordCount{margin-right:auto;padding-left:0;border:0}
+.inReview #root #work #whyProof{border:0;padding:0;margin:0;background:none}
+#whyProof summary{cursor:pointer;list-style:revert;font-size:14px;font-weight:550;color:#6b6181}
+#whyProof small{font-size:13px;font-weight:400}
+#whyProof #reason{width:100%;min-height:78px;border-radius:10px;padding:10px 12px;margin:9px 0 0;border:1px solid var(--rule);font:16px/1.55 system-ui,sans-serif;resize:vertical;box-shadow:none}
+#proofCount{font-size:14px;font-weight:600;color:#6741b3}
+#proofStatus{margin:10px 0 13px}
+#proofList{flex:1;overflow:auto;min-height:140px;max-height:clamp(313px,calc(100svh - 428px),545px);scrollbar-width:thin;scrollbar-color:#d2cce3 transparent}
+.proofItem{padding:13px 12px 14px;border-top:1px solid #ece9f5;cursor:pointer}
+.proofItem.isPicked,.proofItem:hover{border-radius:12px;background:#f6f3fd;border-top-color:transparent}
+.inReview #root #work .proofJump{
+ min-width:0;flex:1;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-start;
+ font-weight:500;padding:0;text-align:left;font-size:15px;white-space:normal;color:var(--ink);background:none
+}
+.proofJump .fixNo{display:grid;place-items:center;width:24px;height:24px;background:#ece6fa;color:#6945af;border-radius:50%;font-size:14px;font-weight:600}
+.proofJump b{font-weight:630}
+.proofJump .pair{min-width:0;flex-basis:100%;font:18px/1.5 Georgia,serif;overflow-wrap:anywhere}
+.proofJump .separator{font:400 13px/1.4 system-ui,sans-serif;color:#726984;margin:0 9px}
+.inReview #root #work button.keepChoice{font-size:14px;color:var(--violet);border:1px solid #dfd7ee;min-height:35px;padding:6px 10px;background:white}
+.inReview #root #work button.keepChoice:hover{background:#ece7ff}
+.inReview #work .proofItem p{font:400 15px/1.6 system-ui,sans-serif;margin:5px 0 0;color:#5b536e;overflow-wrap:anywhere}
+#proofSource{color:var(--muted);font-size:13px;line-height:1.6;padding:13px 0 0;border-top:1px solid var(--rule);margin-top:13px}
+#proofList .emptyList{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;min-height:170px;height:100%;color:#716984;font-size:15px}
+#proofList .emptyList svg{width:44px;height:44px;padding:9px;border-radius:50%;background:#f2effb;color:#8866c4}
+#proofList .emptyList strong{font-size:17px;font-weight:550;color:#514666}
+@media(max-width:1030px){
+ .inReview #root #work{gap:0 16px;grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr)}
+ .inReview #work .studioSheet{padding:16px 18px}
+ .inReview #root #work .proofMeta button{padding-inline:6px}
+}
+@media(max-width:850px){
+ .inReview #root #work{grid-template-columns:minmax(0,1fr);row-gap:14px}
+ .inReview .proofFoot{margin-top:0}
+ .inReview #work .studioSheet{padding:15px 17px}
+ #proofList{flex:0 1 auto;min-height:60px;max-height:395px}
+ #proofList .emptyList{min-height:70px;flex-direction:row;flex-wrap:wrap}
+ #proofList .emptyList svg{width:30px;height:30px;padding:6px}
+ .inReview #root #work .proofPaper :is(#draft,#markPaper){min-height:225px;height:clamp(225px,36svh,308px);font-size:18px}
+ .inReview #root #work .studioSheet h2{font-size:17px;gap:6px}
+ .inReview #root #work .proofFoot .outline:not(#proofFinish){padding:9px 12px;min-height:42px;font-size:14px}
+}
+@media(max-width:490px){
+ .inReview #root #work .proofControls button{padding-inline:6px}
+ .inReview #root #work :is(#proofRun.primary,#proofRun.outline){padding-inline:10px;gap:4px;font-size:14px}
+ .inReview #root #work .proofFoot #gardenChip .greenText{display:none}
+ .inReview #root #work .proofFoot{gap:5px}
+ .inReview #root #work .proofMeta{gap:2px}
+ .inReview #root #work .proofMeta button{padding-inline:4px}
+}
+.proofActions{display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.inReview #root #work button.keepOriginal{background:none;color:#635878;padding:4px 5px;font-size:13px;min-height:30px}
+.inReview #root #work button.keepOriginal:hover{color:#5f39a9;background:#ece7ff}
+
+.proofItem .proofOrigin{display:inline-block;color:#604494;font-size:13px;font-weight:600;margin-right:7px}

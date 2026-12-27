@@ -1,0 +1,120 @@
+/* Locally rendered stages share one sprite sheet and a fixed pot baseline. */
+.potFrame{display:block;flex:none;width:100%;aspect-ratio:1;background:url(plant.png) calc(var(--growth)*20%) 0/600% 100% no-repeat;image-rendering:pixelated;position:relative;isolation:isolate}
+.potFrame:before{content:"";position:absolute;left:18%;right:18%;bottom:1%;height:6%;border-radius:50%;background:#51302a38;z-index:-1}
+#gardenChip{flex:none;display:flex;align-items:center;text-align:left;line-height:1.3;background:linear-gradient(110deg,#e1f7e7,#fffcf4);border:1px solid #cde4d5;border-radius:15px;gap:9px;padding:3px 15px 3px 6px;position:relative;isolation:isolate;color:#254d43;white-space:nowrap;box-shadow:0 2px 5px #456c4c0e}
+#gardenChip .potWell{width:50px;flex:none;display:block}
+#gardenChip .greenText{display:grid;gap:1px}
+#gardenChip strong{font-size:16px;font-weight:730;letter-spacing:.025em}
+#gardenChip small{font-size:13px;color:#497266}
+#gardenChip:hover{border-color:#78ae8b;box-shadow:0 3px 8px #34544820}
+#gardenChip[data-growth="0"] .potFrame{transform:translateY(-17%)}
+.inMap #gardenChip{position:absolute;top:11.5%;left:3.3%;padding:1px 12px 3px 5px;gap:4px;border-radius:0;background:#fff1c9;color:#562e25;border:0;box-shadow:0 -3px #522a23,0 3px #ca813c,0 6px #522a23,-3px 0 #522a23,3px 0 #522a23,inset 0 3px #fffadd;filter:drop-shadow(0 3px #19325744)}
+.inMap #gardenChip small{color:#78462d;font-weight:600;font-size:13px}
+.inMap #gardenChip strong{font:normal 21px/1.2 var(--pixel)}
+.inMap #gardenChip:hover{background:#fff9df;transform:translateY(-2px)}
+.inMap #gardenChip:focus-visible{outline:4px solid #fff;outline-offset:6px}
+.inMap #gardenChip[data-growth="0"] .potFrame:after{content:"";position:absolute;top:39%;left:46%;height:4px;width:4px;background:#8440b6;box-shadow:0 -4px #8440b6,0 4px #8440b6,-4px 0 #8440b6,4px 0 #8440b6}
+#plantNotice{display:flex;align-items:center;gap:10px;padding:10px 22px 12px 13px;position:fixed;left:50%;top:clamp(14px,5dvh,78px);transform:translateX(-50%);z-index:100;pointer-events:none;max-width:95vw;width:max-content;border-radius:18px;border:2px solid white;background:linear-gradient(110deg,#dbf6e0,#fffdf1);box-shadow:0 8px 32px #36523530,0 1px 4px #36523530;color:#285d48;line-height:1.4}
+#plantNotice .potFrame{width:62px}
+#plantNotice b{display:block;font-size:18px;margin-bottom:3px}
+#plantNotice div span{font-size:14px;display:block;color:#435451}
+#chatSheet #plantNotice{top:13dvh}
+#greenhouse{padding:0;background:#fffaed;width:min(720px,94vw);max-width:none;max-height:94dvh;overscroll-behavior:contain;border:3px solid #4a2c32;box-shadow:0 6px 0 #855030,0 9px 0 #4c2c22,0 24px 65px #1d113557;outline:none;color:#452e2b;border-radius:15px}
+#greenhouse::backdrop{background:#1c1d39a6;backdrop-filter:blur(4px)}
+.greenTop{display:flex;align-items:center;gap:14px;background:#ffe7ad;box-shadow:inset 0 3px #fff9d5,inset 0 -4px #e8a45c;border-bottom:3px solid #693628;padding:8px 16px 10px 22px}
+#gardenTitle{font:normal 28px/1.3 Town,system-ui,sans-serif;letter-spacing:.04em}
+.greenTop>span{color:#764323;font-size:14px;font-weight:600}
+.gardenClose{margin-left:auto;border-radius:7px;background:#fff3cf;color:#4e2e26;box-shadow:0 2px #b37638;border:1px solid #af7035;width:36px;height:36px;padding:0;font-weight:700;font-size:17px}
+.gardenClose:hover,#gardenPreview:hover{background:#fff}
+#gardenScene{width:100%;height:clamp(215px,37dvh,316px);position:relative;overflow:hidden;background:#75cdfa url(glasshouse.webp) center 75% / 100% 100% no-repeat;border-bottom:3px solid #734029;image-rendering:pixelated}
+#gardenTree{position:absolute;height:66%;aspect-ratio:1;bottom:20%;left:50%;transform:translateX(-50%)}
+#gardenTree:before{content:'';position:absolute;inset:3%;border-radius:100%;background:radial-gradient(#fffabfb0,transparent 72%)}
+#gardenTree .potFrame{filter:drop-shadow(0 4px 0 #54241633)}
+#gardenCaption,#gardenPreview{position:absolute;bottom:5%;color:#fff4d1;font-size:16px;line-height:1.25;font-weight:700;text-shadow:1px 2px #502b26}
+#gardenCaption{left:50%;transform:translateX(-50%);white-space:nowrap}
+#gardenPreview{right:2.3%;bottom:2.7%;font-size:14px;color:#542f23;background:#ffefbf;border:2px solid #5e3527;border-radius:6px;box-shadow:inset 0 -3px #dc9b53;padding:6px 13px 8px;text-shadow:none}
+#greenhouse button:focus-visible{outline:3px solid #6c48bc;outline-offset:2px}
+.gardenJournal{padding:15px 22px 10px}
+.growthEvents{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.growthEvents button{position:relative;color:#815c48;padding:5px 1px 7px;border:2px solid transparent;font-size:15px;font-weight:650;display:grid;justify-items:center;gap:4px;line-height:1.3;background:none}
+.growthEvents .potFrame{width:clamp(44px,7dvh,64px)}
+.growthEvents button:not(.observed) .potFrame{filter:saturate(.53);opacity:.72}
+.growthEvents button:hover,.growthEvents button[aria-pressed=true]{background:#ffedba;color:#593024;border-color:#dda95b}
+.growthEvents button[aria-pressed=true] .potFrame{filter:none;opacity:1}
+.growthEvents button.observed:after{content:'✓';position:absolute;right:7%;top:7%;border-radius:50%;font:700 14px/21px system-ui;width:21px;color:#fff;background:#368260;box-shadow:0 0 0 2px #fff9e9}
+#gardenDetail{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;border:1px solid #edd8b2;background:#fffef8;border-radius:13px;padding:14px 18px}
+.gText{flex:1;min-width:150px;overflow-wrap:anywhere}
+.gText>b{font-size:16px;font-weight:750;color:#704321}
+.gText p{margin:2px 0 0;line-height:1.5;font-size:16px;color:#51433f}
+.gardenGo,.askSelf button{background:#386e4b;color:#fffef1;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 2px #234732;padding:9px 16px}
+.gardenGo:hover,.askSelf button:hover{background:#2b5a3c}
+.askSelf{flex-basis:100%;border-top:1px dashed #d9c6a8;padding:9px 0 0;color:#4c4a30;font-size:15px}
+.askSelf summary{cursor:pointer;color:#366145;font-weight:650}
+.askSelf label,.askSelf textarea{display:block;margin-top:7px}
+.askSelf textarea{width:100%;background:white;color:#3b3231;font:inherit;font-size:16px;border:1px solid #b7b89f;resize:vertical;padding:8px;border-radius:8px}
+.askSelf div{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:4px}
+#gardenNote{color:#7b604e;font-size:14px;text-align:center;margin:10px auto 0}
+@keyframes gardenReveal{0%{opacity:.4;transform:translateY(6px)}42%{opacity:1;transform:translateY(-6px)}100%{transform:translateY(0)}}
+@keyframes gardenLight{0%{opacity:0;transform:translateY(18px)}30%{opacity:1}100%{opacity:0;transform:translateY(-17px)}}
+@keyframes noticeShow{0%,100%{opacity:0}8%,88%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.map-still) #gardenTree .potFrame,body:not(.map-still) .newLeaf,body:not(.map-still) #plantNotice .potFrame{animation:gardenReveal .58s ease-out}
+ body:not(.map-still) #plantNotice{animation:noticeShow 3.1s ease both}
+ body:not(.map-still) #gardenTree:after,body:not(.map-still) .newLeaf:after{content:"✦";color:#ffe468;position:absolute;left:4%;top:38%;text-shadow:1px 1px #ac6026,74px -22px #fffabe,155px 33px #fff9c1,-20px 24px #ffe89e;animation:gardenLight 1s ease-out both;pointer-events:none}
+}
+@media(max-width:1090px){
+ #gardenChip{gap:6px;padding:2px 9px 2px 5px}
+ #gardenChip .potWell{width:44px}
+ .routeRow .step{gap:4px;padding-inline:4px}
+ .routeRow .steps{gap:7px;flex:1 1 auto}
+}
+@media(max-width:945px){
+ .routeRow .step span:nth-child(2){display:none}
+ .routeRow .steps{justify-content:space-evenly}
+}
+@media(max-width:850px),(max-aspect-ratio:6/5),(pointer:coarse){
+ .inMap #gardenChip{left:3%;top:67px;padding:2px 5px;gap:0}
+ .inMap #gardenChip .greenText strong{font:600 14px/1.4 system-ui,sans-serif}
+ .inMap #gardenChip .greenText small{display:none}
+ .inMap #gardenChip .potWell{width:34px}
+}
+@media(max-width:600px){
+ .inMap #gardenChip{top:61px;flex-direction:column;padding:1px 4px 4px}
+ .inMap #gardenChip .greenText strong{font-size:12px}
+ .inMap #gardenChip .potWell{width:35px}
+ .routeRow:has(#gardenChip){flex-wrap:wrap}
+ .routeRow:has(#gardenChip) .steps{flex:1 1 auto;gap:1px}
+ .routeRow:has(#gardenChip) .step{padding-inline:2px}
+ .routeRow #gardenChip{order:3;flex-basis:100%;justify-content:flex-start;gap:10px;padding:0 10px}
+ .routeRow #gardenChip .greenText{display:flex;align-items:center;justify-content:space-between;flex:1}
+ .routeRow #gardenChip:after{content:'查看记录';color:#386750;font-size:13px;border-left:1px solid #b3d2bc;padding-left:10px}
+ .routeRow #gardenChip .potWell{width:39px}
+ .greenTop{padding:7px 11px 9px;gap:8px}
+ #gardenTitle{font-size:23px}.greenTop>span{font-size:13px}
+ #gardenScene{height:clamp(165px,48vw,248px)}
+ #gardenCaption{font-size:14px;bottom:4%;left:4%;transform:none}
+ #gardenPreview{font-size:13px;padding:5px 9px}
+ .gardenJournal{padding:10px 8px 9px}
+ .growthEvents{gap:2px}
+ .growthEvents button{font-size:clamp(12px,3.35vw,15px);letter-spacing:0;line-height:1.4;border-radius:7px}
+ .growthEvents button.observed:after{width:16px;font-size:12px;line-height:16px;right:2%}
+ .growthEvents .potFrame{width:40px}
+ #gardenDetail{gap:9px;padding:9px 10px;margin-top:7px}
+ .gardenGo{padding:7px 10px;font-size:14px}
+ .gText p{font-size:15px}
+ #gardenNote{font-size:13px;text-align:left;margin:9px 4px 0}
+}
+@media(max-width:460px){
+ .inMap .mapIntro h1{font-size:clamp(32px,8.8vw,40px)}
+ .inMap .touchHint{font-size:12px}
+}
+@media(max-width:370px){
+ .inMap #gardenChip{top:57px}.inMap #gardenChip .potWell{width:32px}
+ .inMap .touchHint{font-size:11px;margin-left:24px}
+ .routeRow:has(#gardenChip) .step{font-size:13px;gap:2px}
+ .routeRow:has(#gardenChip) .step span:last-child{font-size:13px}
+}
+.askSelf div{flex-wrap:wrap;gap:10px}
+.askSelf small{flex:1;min-width:110px}
+.askSelf .clearSelf{color:#86492d;background:transparent;box-shadow:none}
+.askSelf .clearSelf:hover{background:#fff1db}

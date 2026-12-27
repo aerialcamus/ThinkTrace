@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self'; media-src 'self' blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>思路生花 ThinkTrace V30.4 · One More Pass · 学生用 AI 写作时，谁在做决定？</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f7fc;--ink:#26213d;--muted:#635f79;--violet:#6242bf;--wash:#eee9ff;--line:#e5e3ef}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    h1,h2,p,ol{margin:0}
+    button{font:inherit;color:inherit;cursor:pointer;border:none;background:transparent;touch-action:manipulation}
+    :focus-visible{outline:3px solid #7d5bdf;outline-offset:3px}
+    svg{display:block;flex-shrink:0}
+    .wrap{width:min(93%,1380px);margin-inline:auto}
+    header{background:white;border-bottom:1px solid var(--line)}
+    header .wrap,.brand,.event,.heading,.facts,.meta,.subtitles,.disclosure{display:flex;align-items:center}
+    header .wrap{justify-content:space-between;gap:16px;min-height:76px}
+    .brand{gap:10px;white-space:nowrap;font-size:22px;line-height:1.2;letter-spacing:.02em;font-weight:700}
+    .brand span{font-size:19px;letter-spacing:-.025em;color:var(--muted);font-weight:550}
+    .event{gap:14px;color:var(--muted);font-size:15px}
+    .entry{padding:4px 10px;border-radius:7px;font-weight:600;background:var(--wash);color:#5435aa;font-size:14px;white-space:nowrap}
+    main.wrap{padding-block:clamp(20px,4.5vh,54px) 18px}
+    .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(252px,21vw,300px);gap:clamp(18px,2vw,30px);align-items:stretch}
+    .screen{min-width:0}
+    video{display:block;width:100%;aspect-ratio:16/9;background:#151323;object-fit:contain;border-radius:18px;box-shadow:0 8px 30px #2a194415,0 0 0 1px #33205110}
+    video:fullscreen{border-radius:0;box-shadow:none}
+    video::cue{background-color:rgba(21,18,36,.9);color:white;font-family:Arial,sans-serif;font-size:85%;line-height:1.3}
+    .meta{justify-content:space-between;gap:12px;margin-top:14px}
+    .facts{gap:11px;flex-wrap:wrap;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+    .facts span+span{position:relative;padding-left:13px}
+    .facts span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:#a29db9;position:absolute;top:calc(50% - 1px);left:0}
+    .subtitles{flex-shrink:0;gap:7px;padding:7px 13px;min-height:40px;border:1px solid #dcd8ed;border-radius:12px;background:white;color:#4b4265;font-size:14px;font-weight:550}
+    .subtitles[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:white}
+    .subtitles:disabled{cursor:default;opacity:.65}
+    .chapters{display:flex;flex-direction:column;gap:10px;background:white;border:1px solid var(--line);border-radius:18px;padding:16px 12px 12px}
+    .heading{justify-content:space-between;padding:0 9px 10px;border-bottom:1px solid var(--line)}
+    .heading h2{font-weight:650;font-size:17px;letter-spacing:.015em}
+    .heading span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+    ol{display:grid;grid-template-rows:repeat(10,1fr);padding:0;gap:3px;list-style:none;flex:1}
+    li{min-width:0}
+    li button{display:flex;align-items:center;text-align:left;width:100%;height:100%;min-height:36px;padding:6px 10px;gap:13px;font-size:15px;border-radius:10px;line-height:1.4}
+    time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+    li button::after{content:"";width:10px;height:11px;flex-shrink:0;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:auto;background:currentColor;opacity:0}
+    li button[aria-current=true]{color:#5432b2;background:var(--wash);font-weight:650}
+    li button[aria-current=true] time{color:inherit}
+    li button[aria-current=true]::after{opacity:1}
+    @media(hover:hover){li button:hover:not([aria-current=true]){background:#f5f4fc;color:var(--violet)}.subtitles:hover{border-color:var(--violet)}}
+    .disclosure{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);gap:7px;color:var(--muted);font-size:14px}
+    #status{margin-top:10px;font-size:14px;color:#724222}
+    @media(max-width:1099px){
+      .wrap{max-width:950px}
+      .stage{grid-template-columns:1fr}
+      .chapters{padding:15px}
+      .heading{padding:0 4px}
+      ol{grid-template-rows:none;grid-template-columns:repeat(5,1fr);gap:6px}
+      li button{gap:7px;padding:9px;min-height:44px;border:1px solid var(--line);font-size:14px}
+      li button[aria-current=true]{border-color:#d7c9ff}
+      li button::after{display:none}
+    }
+    @media(max-width:940px){ol{grid-template-columns:1fr 1fr}.chapters{padding:12px}li button{gap:14px;padding-inline:13px}li button::after{display:block}}
+    @media(max-width:600px){
+      .wrap{width:calc(100% - 24px)}
+      header .wrap{gap:8px;min-height:62px}
+      .brand{gap:6px;font-size:18px}
+      .brand span{font-size:16px}
+      .brand svg{width:31px;height:31px}
+      .event .name{display:none}
+      .entry{font-size:13px;padding:4px 8px}
+      main.wrap{padding-top:14px}
+      .stage{gap:13px}
+      video{border-radius:12px}
+      .meta{margin-top:9px;gap:6px}
+      .facts{gap:7px;font-size:13px}
+      .facts span+span{padding-left:9px}
+      .facts .resolution{display:none}
+      .subtitles{font-size:14px;min-height:44px;padding:7px 9px}
+      .chapters{border-radius:14px;padding:11px 9px 9px;gap:9px}
+      .heading{padding:0 3px}
+      .heading h2{font-size:16px}
+      li button{padding:8px;gap:8px}
+      li button::after{display:none}
+      time{font-size:13px}
+      .disclosure{font-size:13px;align-items:flex-start;margin-top:16px;padding:13px 1px}
+      .disclosure svg{margin-top:2px}
+    }
+    @media(max-width:398px){li button{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:5px 9px}.facts svg{display:none}}
+    @media(max-width:355px){.brand span{display:none}.facts{font-size:12px;gap:4px}.subtitles{font-size:13px;gap:4px;padding-inline:7px}}
+    @media(pointer:coarse){li button,.subtitles{min-height:44px}}
+    /* The workshop remains behind this page, with its own scroll position. */
+    #back{display:flex;align-items:center;gap:6px;color:var(--violet);font-weight:600;border-radius:12px;padding:9px 14px;background:var(--wash);min-height:44px}
+    #back:hover{background:#e5ddff}
+    .intro{margin:0 0 clamp(12px,2.3vh,24px)}
+    .intro h2{font-size:clamp(20px,2.1vw,30px);line-height:1.35;letter-spacing:.01em;text-wrap:balance}
+    .intro p{margin-top:4px;font-size:clamp(14px,1.15vw,17px);color:var(--muted)}
+    .surface{position:relative}
+    #cover{display:block;position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:18px;overflow:hidden;background:var(--wash)}
+    #cover img,#cover svg{position:absolute;inset:0;width:100%;height:100%}
+    #cover:hover svg circle{fill:#5432b2}
+    .actions{display:flex;align-items:center;gap:8px}
+    #play,#expand{padding:7px;min-width:40px;justify-content:center}
+    #play[data-playing=true] .triangle,#play[data-playing=false] .pause{display:none}
+    .meta{flex-wrap:wrap}
+    .meta .facts{margin-right:auto}
+    .meta #time{white-space:nowrap}
+    @media(min-width:1100px){
+      main.wrap{padding-top:clamp(12px,2.8vh,30px)}
+      .wrap{max-width:max(1024px,calc((100svh - 303px)*1.7778 + 300px))}
+      @media(max-height:840px){
+        header .wrap{min-height:62px}
+        .chapters{gap:6px;padding:10px}
+        li button{min-height:32px;padding-block:4px}
+        .disclosure{margin-top:14px;padding-top:10px}
+      }
+    }
+    @media(max-width:455px){.facts span+span{padding-left:4px}}
+    @media(max-width:740px){.event .name,.entry{display:none}}
+    @media(max-width:600px){
+      .intro h2{font-size:clamp(16px,4.75vw,21px)}
+      .intro p{font-size:13px}
+      #cover{border-radius:12px}
+      #back{font-size:13px;padding:8px;gap:3px}
+      #play,#expand{min-width:40px}
+      .actions{gap:6px}
+      .facts .format{display:none}
+      .meta .facts{margin-right:0}
+    }
+    @media(max-width:355px){#back{padding-inline:6px}.meta .actions{gap:4px}#play,#expand{min-width:36px}}
+
+    /* A matching cinema for the original, archived V19 walkthrough. */
+    @font-face{font-family:Town;src:url(map/pixel.woff) format("woff");font-display:swap}
+    :root{--paper:#fff1c9;--ink:#4c2a24;--muted:#795035;--violet:#71449d;--wash:#ffe3a1;--line:#e9c17e}
+    header{background:#ffdd8f;border-bottom:3px solid #75401e;box-shadow:inset 0 -3px #f7ab54}
+    .brand,.heading h2{font:normal 23px/1.3 Town,system-ui,sans-serif}
+    .brand svg{display:none}
+    .brand:before{content:"";width:37px;height:37px;background:url('grove/iris.png') center/contain;image-rendering:pixelated}
+    .brand span{font:normal 20px/1.1 Town,system-ui,sans-serif}
+    .chapters,.surface{background:#fff9de;border:3px solid #854b25;box-shadow:0 3px #c57837;border-radius:0}
+    .subtitles,.entry,#back,video,#cover,li button{border-radius:0}
+    .subtitles,#back{background:#fff6cf;color:#603622;border:2px solid #9b622c;box-shadow:0 2px #bc7630}
+    li button[aria-current=true]{background:#8250b4;color:white}
+    .intro p{color:#754429}
+    @media(max-width:670px){.brand span{display:none}.brand{font-size:20px;gap:4px}.brand:before{width:29px;height:29px}}
+    /* Keep the entire frame and the native controls in a short landscape viewport. */
+    @media(orientation:landscape) and (max-height:510px) {
+      .surface{width:100%;max-width:calc((100vh - 18px)*16/9);max-width:calc((100dvh - 18px)*16/9);margin-inline:auto}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 class="brand">
+      <svg width="40" height="40" viewBox="-30 -30 60 60" aria-hidden="true">
+        <ellipse cy="-13" rx="11" ry="15" fill="#6644c9"/>
+        <ellipse cy="-13" rx="11" ry="15" fill="#9578e9" transform="rotate(60)"/>
+        <ellipse cy="-13" rx="11" ry="15" fill="#b7a0fb" transform="rotate(120)"/>
+        <ellipse cy="-13" rx="11" ry="15" fill="#6644c9" transform="rotate(180)"/>
+        <ellipse cy="-13" rx="11" ry="15" fill="#9578e9" transform="rotate(240)"/>
+        <ellipse cy="-13" rx="11" ry="15" fill="#b7a0fb" transform="rotate(300)"/>
+        <circle r="7.5" fill="white"/>
+      </svg>
+      思路生花 <span lang="en">ThinkTrace</span>
+    </h1>
+    <div class="event"><span class="name">云谷教师黑客松</span><span class="entry">选题 03</span>
+      <button id="back" type="button">返回写作工坊</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h2>学生用 AI 写作时，谁在做决定？</h2>
+    <p lang="en">See the thinking behind the writing.</p>
+  </div>
+  <div class="stage">
+    <section class="screen" aria-label="演示影片">
+      <div class="surface">
+        <video id="film" aria-label="One More Pass · 英文旁白和中文字幕" controls playsinline preload="metadata" src="one-more-pass-v304-110s.mp4">
+          <track kind="captions" srclang="en" label="English" id="captions">
+          请使用支持 MP4 的浏览器播放《One More Pass》。
+        </video>
+        <button type="button" id="cover" aria-label="播放 One More Pass · 1:50">
+          <img src="one-more-pass-v304-110s.jpg" width="1280" height="720" alt="思路生花 · 学生用 AI 写作时，谁在做决定？">
+          <svg viewBox="0 0 1920 1080" aria-hidden="true">
+            <circle cx="185" cy="832" r="61" fill="#704ab5"/>
+            <path d="M170 805v54l43-27Z" fill="#fff"/>
+            <text x="263" y="849" font-size="44" font-weight="650" fill="#493568" font-family="system-ui,sans-serif">播放演示 · 1:50</text>
+          </svg>
+        </button>
+      </div>
+      <div class="meta">
+        <button type="button" class="subtitles" aria-label="播放" data-playing="false" aria-controls="film" id="play">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="triangle" d="M6 3v18l15-9Z"/><path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+        </button>
+        <div class="facts">
+          <span id="time">0:00 / 1:50</span><span class="resolution">720p</span><span class="format">英文旁白</span><span class="format">中文字幕</span>
+        </div>
+        <div class="actions">
+        <button type="button" class="subtitles" aria-pressed="false" aria-controls="film" aria-label="英文字幕 English captions" id="cc">
+          <svg width="21" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="3"/><path d="M10 6Q5 4 5 9T10 12M19 6Q14 4 14 9T19 12"/></svg>
+          <span lang="en">English</span>
+        </button>
+        <button type="button" class="subtitles" aria-label="全屏" aria-controls="film" id="expand">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+        </button>
+        </div>
+      </div>
+      <p id="status" role="status" hidden></p>
+    </section>
+    <nav class="chapters" aria-labelledby="chapter-title">
+      <div class="heading"><h2 id="chapter-title">播放章节</h2><span id="position">01 / 10</span></div>
+      <ol id="chapters">
+        <li><button type="button" data-at="0" aria-current="true"><time datetime="PT0S">0:00</time>再传一次</button></li>
+        <li><button type="button" data-at="8.67"><time datetime="PT8.67S">0:09</time>构思与播种</button></li>
+        <li><button type="button" data-at="20.96"><time datetime="PT20.96S">0:21</time>独立初稿</button></li>
+        <li><button type="button" data-at="38.08"><time datetime="PT38.08S">0:38</time>一键修订</button></li>
+        <li><button type="button" data-at="54"><time datetime="PT54S">0:54</time>自己改写</button></li>
+        <li><button type="button" data-at="67.61"><time datetime="PT67.61S">1:08</time>修改理由与开花</button></li>
+        <li><button type="button" data-at="76.74"><time datetime="PT76.74S">1:17</time>听读与反思</button></li>
+        <li><button type="button" data-at="84.61"><time datetime="PT84.61S">1:25</time>教师观察</button></li>
+        <li><button type="button" data-at="92.69"><time datetime="PT92.69S">1:33</time>老师的追问</button></li>
+        <li><button type="button" data-at="100.68"><time datetime="PT100.68S">1:41</time>片尾</button></li>
+      </ol>
+    </nav>
+  </div>
+  <p class="disclosure">
+    <svg width="16" height="17" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 5v5q0 6 8 10 8-4 8-10V5Z"/><path d="m6.5 10.5 2.4 2.4 4.7-5"/></svg>
+    本片采用虚构案例，界面与对话仅作演示，未使用真实学生数据。
+  </p>
+</main>
+<script type="text/vtt" id="embedded-en">WEBVTT
+
+00:00:00.550 --> 00:00:04.150 line:4% position:50% size:92% align:center
+What does trust look like on a basketball court?
+
+00:00:04.600 --> 00:00:08.750 line:4% position:50% size:92% align:center
+For one student, the story starts with a shot he missed.
+
+00:00:09.200 --> 00:00:13.300 line:4% position:50% size:92% align:center
+In ThinkTrace, he plants one word. Trust.
+
+00:00:13.800 --> 00:00:18.500 line:4% position:50% size:92% align:center
+Then he asks Iris, “Can one action show that someone trusts me?”
+
+00:00:19.150 --> 00:00:22.900 line:4% position:50% size:92% align:center
+A tiny sprout appears. He opens his first draft.
+
+00:00:23.150 --> 00:00:26.450 line:4% position:50% size:92% align:center
+All he has is a dictionary. No writing prompts.
+
+00:00:26.850 --> 00:00:29.500 line:4% position:50% size:92% align:center
+He writes, “I missed the shot.”
+
+00:00:29.900 --> 00:00:32.900 line:4% position:50% size:92% align:center
+Then he's stuck. How do you write trust?
+
+00:00:34.050 --> 00:00:37.500 line:4% position:50% size:92% align:center
+Finally, “I knew Leo trusted me.”
+
+00:00:38.300 --> 00:00:42.800 line:4% position:50% size:92% align:center
+Now, one click revises his draft and lists each change.
+
+00:00:43.150 --> 00:00:46.650 line:4% position:50% size:92% align:center
+He wrote yesterday, so play becomes played.
+
+00:00:47.000 --> 00:00:50.400 line:4% position:50% size:92% align:center
+He can undo the change. His original is saved.
+
+00:00:50.900 --> 00:00:53.750 line:4% position:50% size:92% align:center
+The tense is right. But can we see the trust?
+
+00:00:54.000 --> 00:00:56.500 line:4% position:50% size:92% align:center
+Then he remembers the next play.
+
+00:00:57.250 --> 00:01:00.450 line:4% position:50% size:92% align:center
+He rewrites the last line himself.
+
+00:01:00.850 --> 00:01:05.650 line:4% position:50% size:92% align:center
+“On the very next play, Leo passed me the ball again.”
+
+00:01:06.100 --> 00:01:09.400 line:4% position:50% size:92% align:center
+A bud appears. He explains his choice.
+
+00:01:09.900 --> 00:01:13.850 line:4% position:50% size:92% align:center
+“Leo saw me miss, and he still passed to me.”
+
+00:01:14.650 --> 00:01:16.550 line:4% position:50% size:92% align:center
+The flower opens.
+
+00:01:17.200 --> 00:01:21.450 line:4% position:50% size:92% align:center
+He listens to his story, then writes down what he learned.
+
+00:01:24.800 --> 00:01:30.580 line:4% position:50% size:92% align:center
+His teacher sees both drafts, his reason, and the automatic fix, marked separately.
+
+00:01:32.900 --> 00:01:35.300 line:4% position:50% size:92% align:center
+She points to one word.
+
+00:01:35.750 --> 00:01:40.300 line:4% position:50% size:92% align:center
+“If we took out ‘again,’ would we still feel the trust?”
+
+00:01:41.250 --> 00:01:42.820 line:4% position:50% size:92% align:center
+ThinkTrace.
+
+00:01:43.000 --> 00:01:47.700 line:4% position:50% size:92% align:center
+See the thinking behind the writing.
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id)
+  const film = $('film'), status = $('status'), controls = Array.from($('chapters').querySelectorAll('button'))
+  const message = text => { status.textContent = text; status.hidden = !text }
+  const cover = $('cover'), play = $('play'), expand = $('expand')
+  const error = () => message('影片未能载入。请检查网络，或返回写作工坊后重新打开演示。')
+  film.addEventListener('error',error)
+  if (film.error) error()
+  const embedded = window.parent !== window && (location.hash==='#workshop' || location.hash==='#town' || location.protocol==='about:')
+  if (location.hash==='#town') $('back').textContent='返回灵感小镇'
+  async function leave(){
+    film.pause()
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else if (film.webkitDisplayingFullscreen) film.webkitExitFullscreen()
+    } catch { /* Closing the dialog also removes its fullscreen element. */ }
+    if (embedded) {
+      // The only message is a close request. Opaque local files have no target origin.
+      window.parent.postMessage('thinktrace:exit-demo',location.protocol==='file:'||location.protocol==='about:' ? '*' : location.origin)
+    } else location.href = './index.html#town'
+  }
+  $('back').addEventListener('click',leave)
+  document.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !document.fullscreenElement && !film.webkitDisplayingFullscreen) {
+      event.preventDefault()
+      leave()
+    }
+  })
+  film.addEventListener('ended',()=>{
+    // Do not use a timer or the end of the last VTT cue: let the entire outro play.
+    if (embedded) leave()
+    else message('演示已结束。可重新播放或返回写作工坊。')
+  })
+  function start(){
+    if (film.error) { error(); return }
+    if (window.matchMedia?.('(orientation:landscape) and (max-height:510px)').matches)
+      film.scrollIntoView({block:'center'})
+    film.play().catch(e=>{
+      if (e.name !== 'AbortError') film.error ? error() : message('请使用播放器中的播放按钮继续。')
+    })
+  }
+  function syncPlayback(){
+    const playing = !film.paused && !film.ended
+    if (playing || film.currentTime > 0) cover.hidden=true
+    play.dataset.playing = String(playing)
+    play.setAttribute('aria-label',playing?'暂停':film.ended?'重新播放':'播放')
+  }
+  for (const name of ['play','playing','pause','seeking','ended']) film.addEventListener(name,syncPlayback)
+  cover.addEventListener('click',start)
+  play.addEventListener('click',()=>film.paused ? start() : film.pause())
+  expand.addEventListener('click',async()=>{
+    try {
+      if (!cover.hidden) start()
+      if (film.requestFullscreen) await film.requestFullscreen()
+      else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen()
+      else throw Error()
+    } catch { message('请使用视频控制栏的全屏按钮，或横屏观看。') }
+  })
+  // Keep HTTP streaming when possible; use a local blob for hosts that
+  // clamp a chapter seek to buffered bytes instead of serving Range.
+  let queued = null, download = null, filmURL = ''
+  async function loadForSeek(at) {
+    queued = at
+    if (download) return
+    film.pause()
+    message('正在载入影片，稍后将跳到所选章节…')
+    download = new AbortController()
+    try {
+      const response = await fetch('one-more-pass-v304-110s.mp4', {mode:'same-origin', signal:download.signal})
+      if (!response.ok) throw Error()
+      filmURL = URL.createObjectURL(await response.blob())
+      film.src = filmURL
+      film.load()
+    } catch (e) {
+      queued = null
+      if (e.name!=='AbortError') message('章节加载失败，可继续播放或再次选择章节。')
+    } finally { download = null }
+  }
+  window.addEventListener('pagehide',e=>{
+    if (e.persisted) return
+    download?.abort()
+    if (filmURL) URL.revokeObjectURL(filmURL)
+  })
+  function seek(at){
+    if (film.error) { error(); return }
+    if (download) { queued=at; return }
+    if (film.readyState < 1) { queued = at; message('正在载入影片…'); start(); return }
+    const ranges=film.seekable
+    if (!filmURL && at>0 && (!ranges.length || at>ranges.end(ranges.length-1))) {
+      loadForSeek(at)
+      return
+    }
+    film.currentTime = at
+    showChapter()
+    if (film.getBoundingClientRect().top < -12) film.scrollIntoView({block:'start'})
+    start()
+  }
+  film.addEventListener('loadedmetadata',()=>{
+    if (queued!==null) { const at=queued; queued=null; seek(at) }
+    else if (location.hash==='#ending' && film.paused) film.currentTime=100.68
+  })
+  const clock = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+  let last = -1
+  function showChapter(){
+    $('time').textContent = clock(film.currentTime)+' / '+clock(film.duration || 110)
+    let current = 0
+    controls.forEach((button,index) => { if (film.currentTime >= Number(button.dataset.at)) current = index })
+    if (current === last) return
+    last = current
+    controls.forEach((button,index) => {
+      if (index === current) button.setAttribute('aria-current','true')
+      else button.removeAttribute('aria-current')
+    })
+    $('position').textContent = String(current+1).padStart(2,'0')+' / '+controls.length
+  }
+  for (const event of ['timeupdate','seeking','seeked','loadedmetadata','ended']) film.addEventListener(event,showChapter)
+  film.addEventListener('playing',() => message(''))
+  controls.forEach(button => button.addEventListener('click',()=>seek(Number(button.dataset.at))))
+
+  const captions = $('captions'), cc = $('cc')
+  const inline = $('embedded-en').textContent.trim()+'\n'
+  let backupURL = ''
+  // Local files may have opaque origins. Keep the caption track in this page.
+  function useEmbedded(){
+    if (backupURL) {
+      cc.disabled = true
+      message('浏览器未能加载英文字幕，片中仍有中文字幕。')
+      return
+    }
+    backupURL = URL.createObjectURL(new Blob([inline],{type:'text/vtt;charset=utf-8'}))
+    captions.src = backupURL
+  }
+  function syncCC(){
+    const active = captions.track.mode === 'showing'
+    cc.setAttribute('aria-pressed',String(active))
+    cc.title = active ? '关闭英文字幕' : '显示英文字幕'
+  }
+  captions.addEventListener('load',() => {
+    // Keep English above the Chinese captions already in the video frame.
+    for (const cue of Array.from(captions.track.cues || [])){
+      cue.snapToLines = false
+      cue.line = 4
+      cue.position = 50
+      cue.size = 92
+      cue.align = 'center'
+    }
+    syncCC()
+  })
+  captions.addEventListener('error',useEmbedded)
+  if (location.protocol === 'file:' || location.protocol === 'about:') useEmbedded()
+  else captions.src = 'one-more-pass-v304-110s.vtt'
+  window.addEventListener('pagehide',e=>{
+    if (!e.persisted && backupURL) URL.revokeObjectURL(backupURL)
+  })
+  film.textTracks.addEventListener('change',syncCC)
+  cc.addEventListener('click',() => {
+    captions.track.mode = captions.track.mode === 'showing' ? 'disabled' : 'showing'
+    syncCC()
+  })
+  syncCC()
+  showChapter()
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+/* A short situation and one question, with pictures available on request. */
+.inGrove #root #work.groveWork{
+ display:grid;grid-template-columns:minmax(0, .91fr) minmax(0, 1.09fr);
+ align-items:stretch;gap:22px;margin:0;max-width:none;
+}
+.inGrove #work .studioSheet{padding:24px 27px;min-width:0}
+.inGrove #work .ideaHead,.inGrove .talkOptions,.inGrove .inkLine{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.inGrove .ideaHead{min-height:38px}
+.inGrove #root #work .ideaHead button,.inGrove #root #work .groveLook,.inGrove #root #work .freeSeed button{
+ font-size:15px;color:var(--violet);padding:6px 7px;min-height:36px;gap:6px
+}
+.inGrove #work #groveTalk h2 svg{width:30px;height:30px}
+.inGrove #root #work #seedForm{margin:17px 0 12px;padding:6px 10px 6px 15px;border:1px solid #d7cfe9;background:#fff;gap:10px;border-radius:11px}
+.inGrove #root #work #seedWord{border:0;padding:5px 0;font-weight:500;min-width:0;border-radius:0;width:100%}
+.inGrove #root #work #seedForm label{color:#8365c0}
+.inGrove #root #work #emptyWord{min-height:30px;padding:4px}
+.inGrove #root #work :is(#seedForm,.inkLine):focus-within{border-color:#9677d9;box-shadow:0 0 0 3px #9d7edd18}
+.inGrove #root #work #seedWord:focus{outline:0;box-shadow:none}
+.inGrove #root #work #seedExamples{gap:6px;flex-wrap:wrap}
+.inGrove #root #work #seedExamples button{font-size:14px;padding:5px 12px;border-radius:8px;background:#f5f3fa;min-height:32px;color:#5b5370;font-weight:500}
+.inGrove #root #work #seedExamples button:is(:hover,[aria-pressed=true]){background:#f0ebfc;color:#623eb1;box-shadow:none;border-color:#d9ccf6}
+.inGrove #root #work #seedExamples span{display:inline;font-size:14px;margin-right:6px}
+.sceneText,.freeSeed{border-top:1px solid var(--rule);padding-top:16px;margin-top:24px}
+.inGrove #work #storyLabel{position:static;color:#786d90;font-size:14px;font-weight:550;min-width:0;max-width:none;background:none;padding:0;border:0;backdrop-filter:none;border-radius:0;font-variant-numeric:tabular-nums}
+.inGrove #root #work #another{font-weight:550;color:#736987}
+.inGrove #root #work #ideas h3{font:650 20px/1.45 system-ui,sans-serif;color:var(--ink);margin:9px 0 7px;overflow-wrap:anywhere}
+.inGrove #root #work #ideas p{font:400 17px/1.85 system-ui,sans-serif;margin:0 0 12px;color:#575269;overflow-wrap:anywhere}
+.inGrove #root #work :is(.groveLook,.freeSeed button){padding-inline:0;margin-left:-6px}
+.inGrove #work.directChat .sceneText,.inGrove #work:not(.directChat) .freeSeed{display:none}
+.inGrove #root #work #groveTalk{padding-bottom:12px}
+.inGrove #root #msgs{
+ display:block;flex:1 0 clamp(199px,calc(100svh - 544px),345px);max-height:clamp(245px,calc(100svh - 485px),405px);min-height:0;
+ margin:14px -4px 13px 0;padding:2px 8px 4px 0;overflow-y:auto;
+ scrollbar-width:thin;scrollbar-color:#dcd4ef transparent;overscroll-behavior:contain
+}
+.inGrove #root #groveTalk.wideTalk #msgs{flex-basis:clamp(355px,52svh,680px)}
+.inGrove #root #msgs .bubble{
+ max-width:96%;width:fit-content;padding:13px 16px;font-size:16px;line-height:1.75;white-space:pre-wrap;
+ margin:0 0 12px;background:#f5f2fc;color:#363149;border:0;box-shadow:none;border-radius:4px 14px 14px 14px
+}
+.inGrove #root #msgs .opening{font-size:17px}
+.inGrove #root #msgs .bubble.me{background:#7655c3;color:white;border-radius:14px 4px 14px 14px;margin:0 0 5px auto}
+.inGrove #root #msgs .saveLine{display:flex;justify-content:flex-end;margin:0 0 10px}
+.inGrove #root #msgs .dial{margin:-6px 0 12px;color:#746e85}
+.inGrove #root #msgs .choices{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 3px;padding:0}
+.inGrove #root #msgs .choices button{font-weight:500;min-height:34px;font-size:14px;padding:6px 11px;border-color:#e5def2;color:#624894;white-space:normal}
+.inGrove #root #msgs :is(.dial,.saveLine) button{min-height:30px;padding:4px 7px;color:#674bab;font-size:14px}
+.inGrove #work .inkLine{padding:10px 11px 10px 14px;border:1px solid #d9d3e9;border-radius:13px;align-items:flex-end}
+.inGrove #work #input{display:block;resize:vertical;min-width:0;min-height:53px;max-height:222px;margin:0;padding:2px 0;border:none;box-shadow:none;font:400 16px/1.6 system-ui,sans-serif;color:var(--ink);flex:1;background:transparent}
+.inGrove #root #sendBtn{padding:8px 17px;font-size:15px;min-height:38px}
+.inGrove #work .talkOptions{gap:4px;margin-top:6px;flex-wrap:wrap}
+.inGrove #root #work .talkOptions button{font-size:14px;color:#675b7f;min-height:34px;padding:5px 7px;border:none}
+.inGrove #work #engine{color:#777186;font-size:13px;margin-right:auto}
+.groveStill{display:block;width:100%;max-height:48svh;object-fit:contain;border-radius:12px;margin-bottom:16px}
+#modal:has(.ideaShelf){width:min(94%,610px)}
+#modal .ideaShelf section{display:grid;grid-template-columns:107px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #ebe8f4}
+#modal .ideaShelf h3{font-size:16px;margin:5px 0}
+#modal .ideaShelf section div{display:flex;flex-wrap:wrap;gap:7px}
+#modal .ideaShelf button{color:#6341b1;background:#f4f1fc;padding:7px 12px;font-size:15px}
+#modal .ideaShelf button:hover{background:#e7dffc}
+#modal .ideaShelf+.muted{margin-top:14px}
+@media(max-width:1000px){
+ .inGrove #root #work.groveWork{gap:16px}
+ .inGrove #work .studioSheet{padding:20px}
+ .inGrove #root #work #seedExamples button{padding-inline:8px}
+ .inGrove #root #work #seedExamples span{display:none}
+}
+@media(max-width:795px){
+ .inGrove #root #work.groveWork{grid-template-columns:minmax(0,1fr)}
+ .inGrove #work .studioSheet{padding:17px 19px}
+ .inGrove #root #work #seedForm{margin:10px 0}
+ .sceneText,.freeSeed{padding-top:8px;margin-top:14px}
+ .inGrove #root #work #ideas h3{margin-top:2px;font-size:18px}
+ .inGrove #root #work #ideas p{font-size:16px;line-height:1.65;margin-bottom:4px}
+ .inGrove #root #msgs{flex:0 0 auto;max-height:310px;margin-block:10px}
+ .inGrove #root #groveTalk.wideTalk #msgs{max-height:55svh;flex-basis:auto}
+ .inGrove #root #work .ideaHead button{font-size:14px;padding-inline:3px}
+ .inGrove #root #work .ideaHead h2{font-size:17px;gap:6px}
+ .inGrove #work #groveTalk h2 svg{width:25px}
+ .inGrove #root #msgs .choices button{padding-inline:8px}
+ .inGrove #root #msgs .opening{font-size:16px}
+ .inGrove #work #engine{font-size:12px}
+ #modal .ideaShelf section{display:block}
+}
+@media(max-width:390px){
+ .inGrove #work .studioSheet{padding-inline:14px}
+ .inGrove #root #work .talkOptions button{padding-inline:4px}
+ .inGrove #work #engine{font-size:12px}
+ .inGrove #root #work #seedExamples button{padding-inline:6px}
+}

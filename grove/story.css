@@ -1,0 +1,315 @@
+/* V23 · Classroom, observatory and castle share the notebook, not the view. */
+.inStory #root{
+ --night:#5a301f;--ink:#43282b;--mut:#79513a;--edge:#542a26;--honey:#e6ac59;
+ --rule:#e5c393;--leaf:#507d29;--tint:#ffebbb;--paper:#fff6d9;--ink2:#753b24;
+ --room:url(draft.webp);--window:clamp(182px,26svh,320px);
+ --frame:0 0 0 2px #934728,0 0 0 5px #fcb556,0 0 0 8px var(--edge),0 4px 0 8px #6f3521,0 7px 0 8px #39203238,inset 0 0 0 2px #ffe29a,inset 0 0 0 4px #f8cd7b;
+ position:relative;isolation:isolate;outline:none;display:flex;flex-direction:column;
+ margin:0 auto;width:100%;max-width:none;min-height:100svh;color:var(--ink);
+ padding:clamp(15px,2.7svh,32px) max(4.3%,calc(50% - 672px)) 10px;
+}
+.inStory #root[data-stage="2"]{--room:url(revise.webp);--night:#1c204a;--tint:#eee3ff;--ink2:#603c91}
+.inStory #root:is([data-stage="3"],[data-stage="end"]){--room:url(finish.webp);--night:#536233;--ink2:#8c3052;--tint:#ffe0cf;--window:clamp(210px,32svh,395px)}
+.inStory #root[data-stage="end"]{--window:clamp(300px,62svh,690px)}
+.inStory .storySky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--night)}
+.inStory .storySky:before{content:"";position:absolute;inset:0;background:var(--room) center bottom /cover;image-rendering:pixelated;opacity:.68}
+.inStory .storyAir{position:absolute;inset:0 0 auto;height:calc(var(--window) + 220px);background:var(--room) left center/100% 100% no-repeat;image-rendering:pixelated;
+ mask-image:linear-gradient(to bottom,#000 0 calc(100% - 110px),transparent)}
+.inStory [data-stage="1"] .storyAir{background-size:114% 100%}
+.inStory [data-stage="2"] .storyAir{height:calc(var(--window) + 245px);background-position:center 70%;background-size:99% 100%}
+.inStory [data-stage="3"] .storyAir,.inStory [data-stage="end"] .storyAir{
+ top:65px;background-size:100% 100%;height:calc(var(--window) + 144px);
+ mask-image:linear-gradient(transparent,#000 8%,#000 78%,transparent)
+}
+.inStory .storyAir i{position:absolute;background:#ffffcc;width:5px;height:5px;left:var(--x);top:var(--y);opacity:.7;
+ box-shadow:0 0 5px 2px #ffbf3c,inset 0 1px #fff;animation:firefly 7s ease-in-out infinite var(--d)}
+.inStory [data-stage="2"] .storyAir i{box-shadow:0 0 6px 3px #a5b0ff;background:#fff;animation:starlight 4s infinite var(--d)}
+.inStory [data-stage="3"] .storyAir i,.inStory [data-stage="end"] .storyAir i{background:#ffbfd5;box-shadow:2px -2px #ffe7e0,inset -2px 0 #ea7190;animation:breeze 6.5s linear infinite var(--d)}
+@keyframes firefly{0%,100%{opacity:0;translate:2px 14px}30%{opacity:.9;translate:-20px -20px}70%{opacity:.3;translate:15px -50px}}
+@keyframes starlight{0%,47%,100%{opacity:.3;scale:.6}55%{opacity:1;scale:1.3;box-shadow:0 0 9px 4px #a5b0ff,0 6px #e6dbff,0 -6px #e6dbff,6px 0 #e6dbff,-6px 0 #e6dbff}}
+@keyframes breeze{0%{translate:0 -80px;rotate:0deg;opacity:0}20%{opacity:1}60%{translate:-24px 50px;rotate:220deg}100%{translate:30px 148px;rotate:480deg;opacity:0}}
+.inStory #root #work{position:relative;flex:1;margin:clamp(32px,4.6svh,51px) 0 27px;gap:36px;align-items:start;grid-template-columns:minmax(0,1.31fr) minmax(379px,1fr)}
+.inStory #root #work.doneTabs{grid-template-columns:minmax(0,1.22fr) minmax(380px,1fr)}
+.inStory #root #work>.panel,.inStory #root #work .rightCol>.panel{
+ border:4px solid #d78944;border-radius:0;box-shadow:var(--frame);
+ background:linear-gradient(#fff9e1,#fff0c8);position:relative;min-width:0;height:auto;overflow-wrap:anywhere
+}
+.inStory #root #work .pad{padding:17px 22px 20px}
+.inStory #root #work>.pad:not(.scoreCard,.lastPage){align-self:stretch}
+.inStory #root #work>.draftIris{
+ position:sticky;top:16px;align-self:end;bottom:16px;margin-top:var(--window);min-height:408px;
+ height:clamp(416px,calc(100svh - var(--window) - 157px),820px);max-height:calc(100svh - 40px);
+ background:#ffefc8;border:4px solid #d78944;
+}
+.inStory #root #work>.rightCol{margin-top:var(--window);display:flex;flex-direction:column;gap:31px;min-width:0}
+.inStory #root #work>.rightCol>.btns{justify-content:space-between;flex-wrap:wrap;margin-top:-6px}
+.inStory #root #work>.rightCol>.btns .skipLink{color:#fffce9;text-shadow:1px 1px #372317;background:#341921b0}
+.inStory #root #work>.rightCol>.btns .primary{font:normal 22px/1.2 var(--pixel);padding-inline:22px}
+.inStory #root #work .lastPage{grid-column:1;align-self:center;gap:12px}
+.inStory #root #work .lastPage .areaTitle{margin-bottom:0}
+.inStory #root #work .lastPage>.areaTitle>svg{display:none}
+.inStory #root #work .lastPage .btns{margin-top:0!important}
+.inStory #root #work .pad:before,.inStory #root #work .pad:after{
+ content:"";pointer-events:none;position:absolute;top:-7px;bottom:-7px;width:9px;left:-7px;
+ background:linear-gradient(#71352a 9px,transparent 9px calc(100% - 9px),#71352a 0)
+}
+.inStory #root #work .pad:after{left:auto;right:-7px}
+.inStory #root footer{
+ margin:0;text-align:center;font-size:13px;line-height:1.6;color:#fffbe6;letter-spacing:.015em;
+ text-shadow:1px 1px #35221c,-1px -1px #35221c,0 1px 4px #140e12;font-weight:550
+}
+.inStory #root #storage:empty,.inStory #root [hidden]{display:none!important}
+.inStory #root .groveSteps .step:not([aria-current]),.inGrove #root .groveSteps .step:not([aria-current]){color:var(--walnut)}
+.inStory #root #callBanner:not([hidden]):not(.callCompact){margin:20px 0 -5px;border:3px solid var(--edge);background:#fff1c5;border-radius:0}
+.inStory #root #work .sceneBanner{margin-bottom:12px;padding-bottom:13px;border-bottom:2px dashed #d8a262}
+.sceneTitle{display:flex;align-items:center;gap:12px}
+.sceneTitle>img,.inStory :is(.coachBrand,.irisButton) img{image-rendering:pixelated;flex:none}
+.inStory #root .sceneTitle h1{font:normal clamp(25px,2.32vw,35px)/1.25 var(--pixel);letter-spacing:.025em;color:var(--ink2);margin:0}
+.inStory #root .sceneTitle .chooseTask{margin-left:auto;padding:5px 8px;white-space:nowrap;line-height:1.4;background:#ffeaba;color:#6c3822;border:1px solid #d09a58;box-shadow:0 2px #dda555}
+.sceneQuestion{margin:7px 0 0;font:730 clamp(18px,1.66vw,24px)/1.34 system-ui,sans-serif;color:#44282a;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:pretty}
+.ownTitleEdit{color:var(--ink2);padding:4px 7px;background:#ffe9bd;margin-left:5px}
+.ownTitleEdit svg{width:16px;height:16px}
+.inStory #root .sceneBanner small{display:block;font-size:14px;color:#855635;margin-top:3px}
+.inStory #root #work :is(h2,h3){color:#523126}
+.inStory #root #work>.pad>.areaTitle h2,.inStory #root #work .scoreCard>div:first-of-type+div h2,.inStory #root #work .rightCol h2{font:normal 23px/1.4 var(--pixel)}
+.inStory #root #work .areaTitle{margin-bottom:10px}
+.inStory #root #work .areaTitle h2 svg{color:var(--ink2);width:20px;height:20px}
+.inStory #root #work :is(small,.muted,.readHint){color:#79523b}
+.inStory #root #work :is(.infoStrip,details.plan,details.priors,.demoBar){margin:0 0 7px;background:#ffecbb;color:#734322;border:1px solid #dfb371;padding:6px 11px;border-radius:0}
+.inStory #root #work details summary{color:#703c28;font-size:15px;line-height:1.6}
+.inStory #root #work .plan p{max-height:10rem;overflow:auto}
+.inStory #root #work :is(.priors,.plan) blockquote{margin:6px 0;max-height:14rem;overflow:auto}
+.inStory #root #work .demoBar button{background:#fff9e9;color:#744124;border:1px solid #d49854}
+.inStory #root #work .draftShell{min-height:0;flex:1;margin:6px 0 0;position:relative}
+.inStory #root #work #draft{
+ width:100%;min-height:218px;flex:1;border:2px solid #c38c52;box-shadow:inset 0 3px #f0dfbc;
+ color:#372328;background:repeating-linear-gradient(#fffdf5 0 33px,#e5d9c6 33px 34px) 0 4px;
+ margin:0 0 6px;border-radius:0;padding:5px 14px 12px;font:19px/34px Georgia,"Times New Roman",serif;resize:vertical;tab-size:4;
+}
+.inStory #root[data-stage="2"] #work #draft{min-height:176px}
+.inStory #root #work #draft::placeholder,.inStory #root #work #reason::placeholder{font:400 16px/34px system-ui,sans-serif;color:#947963}
+.inStory #root #work :is(#draft,#reason,textarea):focus{outline:2px solid #8253ac;outline-offset:1px}
+.inStory #root #work .readHint{margin:2px 0 8px}
+.inStory #root #work .editFoot{border:0;padding:5px 0;justify-content:flex-start;gap:9px}
+.inStory #root #work .editFoot #wordCount{font-size:15px;font-weight:600;color:#673620}
+.inkSpark{width:18px;height:24px;opacity:0;display:inline-grid;align-items:center;margin-right:auto}
+.inkSpark.shine{animation:inkLight 1.3s both}
+@keyframes inkLight{0%{opacity:0;scale:.6;translate:0 8px}24%,70%{opacity:1;scale:1;translate:0 0}100%{opacity:0;translate:0 -10px}}
+.inStory #root #work div.priors{padding:0;margin:3px 0}
+.inStory #root #work div.priors label small{font-size:14px}
+.inStory #root #work #reason{font-size:16px;line-height:1.45;min-height:48px;height:51px;background:#fffdf6;border:2px solid #d9ad75;padding:5px 9px;margin:4px 0 9px;border-radius:0;resize:vertical}
+.inStory #root #work #reason::placeholder{line-height:1.4}
+.inStory #root #work .tail{margin-top:11px;padding-top:13px;border-top:2px dashed #dba35d}
+.inStory #root .skipLink{color:#724c37}
+.inStory #root #work .tail .btns{gap:11px}
+.inStory #root #work .tail .primary,.inStory #root #work #gradeAction{font:normal 21px/1.25 var(--pixel);padding:7px 17px}
+.inStory #root #work .btns button{white-space:normal}
+/* Compact hardware-style switches. All editor text keeps the reading font. */
+.inStory :is(#work,#chatSheet) :is(button,select),body #modal button{border-radius:0}
+.inStory #root #work :is(.outline,.wordLink,.purple,.draftReader,.visitGarden),#modal :is(.outline,.purple,.menuList button){
+ color:#6e381c;background:linear-gradient(#fff1b4,#ffd57b);border:2px solid #ac6534;
+ box-shadow:inset 0 2px #fffbd3,inset 0 -2px #e5a349,0 2px #8c512a;
+ font:600 14px/1.45 system-ui,sans-serif;padding:6px 11px
+}
+.inStory #root #work :is(.purple,.draftReader){border-color:#8755ac;color:#542971;background:linear-gradient(#fbf1ff,#e4c9ff);box-shadow:inset 0 2px #fff,inset 0 -2px #c4a5ee,0 2px #654375}
+.inStory #root #work :is(.primary,.visitGarden),body #modal .primary,.inStory #chatSheet .primary{
+ background:linear-gradient(#8bca4d,#569936);border:2px solid #3b5628;
+ box-shadow:inset 0 3px #caf680,inset 0 -3px #3a7c32,0 2px #4f3b20;
+ color:#fffde5;text-shadow:1px 1px #28581c,0 1px #28581c;font-weight:650;padding:7px 14px;line-height:1.5
+}
+.inStory #root #work .visitGarden{display:flex;align-items:center;justify-content:center;margin:4px 0 1px;gap:9px;font:normal 22px/1.45 var(--pixel)}
+.inStory #root #work .visitGarden svg{width:25px}
+.inStory #root #work button:disabled{opacity:.64}
+.inStory #root #work button:focus-visible,body #modal button:focus-visible{outline:3px solid #9a5bcb;outline-offset:3px}
+/* Iris details live in the same DOM on desktop and in the mobile chat sheet. */
+.inStory :is(#root,#chatSheet) :is(.coachBrand,.irisButton)>svg{display:none}
+.inStory :is(#work,#chatSheet) .chathead{flex:none;padding:8px 13px;min-height:58px;background:linear-gradient(#ffe9a8,#ffda89);border-bottom:2px solid #b87537;box-shadow:inset 0 3px #fff2c6}
+.inStory #root[data-stage="2"] .chathead{background:linear-gradient(#e4d7ff,#d7baf3);border-color:#92699e;box-shadow:inset 0 3px #f1e4ff}
+.inStory :is(#work,#chatSheet) .coachBrand{gap:8px}
+.inStory :is(#work,#chatSheet) .coachBrand h2{font:normal 25px/1.08 var(--pixel);color:#592877}
+.inStory :is(#work,#chatSheet) .coachBrand small{font-size:12px;line-height:1.4;color:#66473f}
+.inStory :is(#work,#chatSheet) .coachBrand img{display:block;width:46px;height:46px}
+.inStory :is(#draftScope,#revScope){border-radius:0;background-color:#fff7db;border:1px solid #9e6535;color:#6a3721;box-shadow:0 2px #b87844}
+.inStory :is(#work,#chatSheet) .draftTools{padding:5px 7px;gap:3px;border-block:0;border-bottom:1px solid #dba858;background:#fff4d1}
+.inStory :is(#work,#chatSheet) .draftTools button{color:#664025;line-height:1.4;font-size:14px;padding:5px 0;gap:3px}
+.inStory :is(#work,#chatSheet) .draftTools button svg{width:19px;height:19px;color:#8347ac}
+.inStory :is(#work,#chatSheet) .draftTools button:is([aria-pressed=true],:hover){background:#ffdfa0;box-shadow:inset 0 -3px #dc9950}
+.inStory :is(#work,#chatSheet) .messages{background:#fff4d6;padding:11px 13px;scrollbar-color:#d89f58 #ffedbf;scrollbar-width:thin}
+.inStory :is(#work,#chatSheet) :is(.draftAnswer,#draftWelcome){border:1px solid #e4b76f;border-left:4px solid #a575c3;background:#fffdf1;border-radius:0;padding:12px 13px;box-shadow:0 2px #ebc991;color:#462b26}
+.inStory :is(#work,#chatSheet) :is(.draftAnswer,#draftWelcome) h3{font-size:17px;color:#563021}
+.inStory :is(#work,#chatSheet) :is(.revWelcome,#draftWelcome) p{color:#6c4b36;line-height:1.55;font-size:16px}
+.inStory :is(#work,#chatSheet) .bubble.me{border-radius:0;background:#7849a9;box-shadow:inset 0 -3px #64328f;color:#fff}
+.inStory :is(#work,#chatSheet) :is(.originLine,.clausePair,.revQuote,.replyNotice,.revInspect){border-radius:0}
+.inStory :is(#work,#chatSheet) .revItem{border-color:#e9c38c}
+.inStory :is(#work,#chatSheet) .endingChoices button{background:#f8ebff;border:1px solid #c49cd6;color:#5d2e8f}
+.inStory :is(#work,#chatSheet) .compose{box-shadow:inset 0 2px #f2e0bf,0 0 0 5px #fff4d6;margin:4px 13px 14px;background:#fffdf6;border:2px solid #bd8759;border-radius:0;padding:6px 8px 9px}
+.inStory :is(#work,#chatSheet) .compose:focus-within{border-color:#8054ad}
+.inStory :is(#work,#chatSheet) .compose #input{height:40px;min-height:32px;line-height:1.3;padding:2px 4px;margin:0 0 5px;color:#392530}
+.inStory #root #work .compose .chatTip,.inStory #chatSheet .compose .chatTip{font-size:14px;padding:5px 4px;border:0;box-shadow:none;color:#67418e;background:none;line-height:1.6}
+.inStory :is(#work,#chatSheet) .compose .chatTip:hover{background:#f7e3ff}
+.inStory :is(#work,#chatSheet) #callTeacher{background:#ffecc0;color:#6f4127;border-radius:0;min-height:32px;border:1px solid #d99d52;padding:4px 6px}
+.inStory :is(#work,#chatSheet) #callTeacher.raised{background:#ffd09c}
+.inStory #root #work #sendBtn,.inStory #chatSheet #sendBtn,.inStory :is(#work,#chatSheet) .readDraft{
+ color:#fff9e6;background:linear-gradient(#ae7ee6,#8044bd);border:2px solid #592858;
+ box-shadow:inset 0 2px #e6b9ff,inset 0 -3px #633a9c,0 2px #552950;border-radius:0;
+}
+.inStory #root #work #sendBtn,.inStory #chatSheet #sendBtn{display:grid;place-items:center;min-width:44px;width:48px;height:34px;padding:3px 5px}
+.inStory :is(#work,#chatSheet) .readDraft{padding:6px 12px;margin-top:10px;font-size:14px}
+.inStory #chatSheet[open]{border-radius:0;background:#fff1c4;border:3px solid #6d3925;border-bottom:0;box-shadow:0 -4px #ffca6d,0 -7px #753b27}
+.inStory #chatSheet .chat{background:#fff3ce}
+.inStory #chatSheet .closeSheet{color:#623526;padding:4px 7px}
+/* The castle keeps report data and reflections together. */
+.inStory #root #work .scoreCard>.btns{margin:9px 0 5px;gap:12px}
+.inStory #root #work .scoreCard #draft{margin-top:16px;min-height:clamp(244px,37svh,480px)}
+.inStory #root #work .scoreCard .total{font:normal 41px/1.1 var(--pixel);color:#864494}
+.inStory #root #work .scoreCard .note{background:#ffebaf;border-left:4px solid #bf7135;border-radius:0}
+.inStory #root #work .scoreCard .note b,.inStory #root #work .scoreCard h3{color:#75365a}
+.inStory #root .meterGrid{border-bottom:2px dashed #daa251;padding-block:10px 17px;gap:10px}
+.inStory #root .meterGrid i{border-radius:0;background:#ead6ac;box-shadow:0 0 0 1px #9b6235;height:9px}
+.inStory #root .meterGrid i u{border-radius:0;background:#80b849;box-shadow:inset 0 2px #a9de6e,inset 0 -2px #579844}
+.inStory #root #work .rightCol .panel.pad{padding:18px 19px}
+.inStory #root #work .rightCol p{color:#613d31}
+.inStory #root #work #reflection .rf-choices{background:#ffdf9a;border:2px solid #b6743f;border-radius:0;padding:3px}
+.inStory #root #work #reflection .rf-choices button{color:#61381f}
+.inStory #root #work #reflection .rf-choices [aria-pressed=true]{background:#8a53b9;color:#fff8e1!important;box-shadow:inset 0 2px #c193f0,inset 0 -2px #633190}
+.inStory #root #reflection .rf-fact,.inStory #root #reflection .rf-status{color:#76462b}
+.inStory #root #reflection .rf-result,.inStory #root #reflection textarea{background:#fffdf5;border:2px solid #cb935c;border-radius:0;padding:9px}
+.inStory #root #reflection .rf-result{border-left:5px solid #618738;background:#f8ffd9}
+.inStory #root #work .rightCol>.panel:nth-child(2) .areaTitle{gap:6px;margin-bottom:7px}
+.inStory #root #work .rightCol>.panel:nth-child(2) h2{font-size:21px}
+.inStory #root #work .rightCol>.panel:nth-child(2) p{font-size:15px}
+.inStory #root #work .scoreCard details{border-color:#d9b581}
+.inStory #root blockquote,body #modal blockquote{border-color:#d39851}
+.inStory #root #work .scoreCard .fix{background:#fff8e5;border-radius:0}
+/* Secondary screens use the palette of the wooden signs in the town. */
+body #modal,body dialog.tt-dict-dialog{border:4px solid #6e3721;border-radius:0;box-shadow:0 0 0 3px #fcb75e,0 0 0 6px #502826,0 8px 20px #301e2777;background:#fff6db;color:#432829;max-width:calc(100% - 30px)}
+body #modal::backdrop,body dialog.tt-dict-dialog::backdrop{background:#28163499}
+body #modal #mt{font:normal 24px/1.4 Town,system-ui,sans-serif;color:#6e3826}
+body #modal #mc small,body #modal #mc .muted{color:#80513c}
+body #modal #mc :is(.note,.fix,.historyLine){background:#ffedc3;border-radius:0}
+body #modal #mc :is(textarea,input){border:2px solid #c1894b;border-radius:0;box-shadow:inset 0 3px #f1dfc0;background:#fffdfa}
+body #modal #mc .menuList button{color:#693714;background:#ffecbc;text-align:left;line-height:1.5;padding:8px 12px}
+body #modal #mc .menuList button:hover{background:#ffdc96}
+body #toast{border:2px solid #552a42;box-shadow:0 0 0 2px #ffecb5;background:#754593;color:white;border-radius:0;font-size:15px}
+body #greenhouse,.growthEvents button,#greenhouse .gardenClose,#greenhouse #gardenPreview{border-radius:0}
+.inStory.map-still :is(.storyAir i,.inkSpark){display:none}
+@media(prefers-reduced-motion:reduce){.inStory :is(.storyAir i,.inkSpark){display:none}.inStory #root button{transition:none}}
+/* Keep the window, cat and telescope in the clear span above the chat. */
+@media(min-width:851px){
+ .inStory .storyAir{
+  left:auto;right:0;width:clamp(755px,84vw,1260px);height:clamp(378px,42vw,630px);
+  top:calc(var(--window) + 70px - clamp(261px,29vw,435px));
+  mask-image:linear-gradient(90deg,transparent,#000 18%),linear-gradient(#000 76%,transparent);
+  mask-composite:intersect
+ }
+ .inStory [data-stage="1"] .storyAir{background-size:100% 100%}
+ .inStory [data-stage="2"] .storyAir{
+  width:min(100%,1650px);height:clamp(427px,44vw,726px);top:calc(var(--window) + 70px - clamp(260px,26.84vw,443px));
+  background-size:100% 100%
+ }
+ .inStory [data-stage="3"] .storyAir{
+  top:63px;width:clamp(765px,74vw,1230px);height:calc(var(--window) + 156px);right:max(6%,calc(50% - 720px));
+  mask-image:linear-gradient(90deg,transparent,#000 16%,#000 95%,transparent),linear-gradient(transparent,#000 7%,#000 78%,transparent);
+  mask-composite:intersect
+ }
+ .inStory [data-stage="end"] .storyAir{width:100%;height:calc(100% - 63px);background-size:cover;background-position:80% 50%}
+ .inStory [data-stage="1"] .storyAir,.inStory [data-stage="2"] .storyAir{right:max(0px,calc(50% - 795px))}
+ .inStory #root #work.doneTabs .scoreCard{align-self:start}
+}
+@media(min-width:851px) and (max-width:1080px){
+ .inStory #root{padding-inline:3%}
+ .inStory #root #work,.inStory #root #work.doneTabs{gap:28px;grid-template-columns:minmax(0,1.15fr) minmax(364px,1fr)}
+ .inStory #root #work .pad,.inStory #root #work .rightCol>.panel.pad{padding:14px 15px 17px}
+ .inStory #root #work .tail .primary,.inStory #root #work #gradeAction{font-size:19px;padding:6px 9px}
+ .inStory #root .meterGrid{grid-template-columns:1fr 1fr}
+ .inStory #root #work .areaTitle h2{font-size:21px}
+ .inStory #root #work .sceneTitle h1{font-size:24px}
+ .inStory #root #work .sceneTitle img{width:41px;height:41px}
+ .inStory #root #work .tail .btns{gap:6px}
+ .inStory #root #work .editFoot{gap:6px}
+ .inStory #root #work .editFoot button{padding-inline:8px}
+ .inStory #root #work .chathead{padding-inline:10px}
+}
+@media(max-width:850px){
+ .inStory #root{padding:12px max(22px,6%) 12px;--peek:clamp(165px,40vw,272px)}
+ .inStory #root:is([data-stage="1"],[data-stage="2"]){padding-bottom:calc(83px + env(safe-area-inset-bottom))}
+ .inStory #root .storySky{position:absolute;inset:0;min-height:100svh}
+ .inStory .storySky:before{background-size:auto 100%;opacity:.5}
+ .inStory #root[data-stage] .storyAir{
+  top:86px;left:0;right:0;width:100%;height:calc(var(--peek) + 112px);background-size:cover;background-position:91% 54%;
+  mask-image:linear-gradient(transparent,#000 8%,#000 66%,transparent)
+ }
+ .inStory #root[data-stage="1"] .storyAir{background-position:79% 67%}
+ .inStory #root[data-stage="2"] .storyAir{background-position:90% 48%}
+ .inStory #root:is([data-stage="3"],[data-stage="end"]) .storyAir{background-position:97% 25%}
+ .inStory #root #work{flex:none;display:block;margin:var(--peek) 0 21px}
+ .inStory #root #work .pad{padding:14px 15px 18px}
+ .inStory #root #work>.draftIris{display:none}
+ .inStory #root #work .phoneBar{gap:14px;background:#ffedbd;border-top:3px solid #e3a456;box-shadow:0 -3px #613222}
+ .inStory #root #work .phoneBar .irisButton{color:#603572;font-weight:650}
+ .inStory #root #work .phoneBar .primary{font:normal 21px/1.2 var(--pixel)}
+ .inStory #root #work .tail{padding-top:9px}
+ .inStory #root #work .sceneBanner{margin-bottom:10px}
+ .inStory #root .sceneTitle{gap:8px}
+ .inStory #root .sceneTitle img{width:39px;height:39px}
+ .inStory #root .sceneTitle h1{font-size:23px}
+ .inStory #root .sceneTitle .chooseTask{font-size:14px;padding:4px 6px}
+ .inStory #root #work .editFoot{gap:7px;flex-wrap:wrap}
+ .inStory #root #work .editFoot button{padding-inline:8px}
+ .inStory #root #work .priors>.row{gap:5px;flex-wrap:wrap}
+ .inStory #root #work.doneTabs .smallTabs{gap:6px;padding:5px;background:#ffdf99;box-shadow:0 0 0 3px #693521,0 5px #6b3926;margin-bottom:23px}
+ .inStory #root #work.doneTabs .smallTabs button{flex:1;font:normal 20px/1.4 var(--pixel);color:#6a3620;padding:5px 7px}
+ .inStory #root #work.doneTabs .smallTabs [aria-pressed=true]{background:#8852bd;color:#fff3cd;box-shadow:inset 0 3px #d49afa,inset 0 -3px #573287}
+ .inStory #root #work.doneTabs[data-tab="0"]>.rightCol,.inStory #root #work.doneTabs[data-tab="1"]>.scoreCard{display:none}
+ .inStory #root #work>.rightCol{margin-top:0}
+ .inStory #root #work .rightCol .panel.pad{padding:15px 14px}
+ .inStory #root #work .scoreCard #draft{min-height:230px}
+ .inStory #root #work .scoreCard .meterGrid{grid-template-columns:1fr 1fr;gap:13px}
+ .inStory #root footer{font-size:12px}
+ .inStory #root footer span{display:block}
+ .inStory #root #work .lastPage{display:flex}
+}
+@media(max-width:460px){
+ .inStory #root{padding-inline:18px}
+ .inStory #root #work .pad{padding:12px 12px 16px}
+ .inStory #root #work .areaTitle{margin-bottom:8px}
+ .inStory #root #work .sceneTitle h1{font-size:clamp(19px,5.7vw,23px);letter-spacing:0}
+ .inStory #root .sceneQuestion{font-size:18px}
+ .inStory #root .sceneTitle img{width:34px;height:34px}
+ .inStory #root #work #draft{font-size:18px;padding-inline:9px}
+ .inStory #root #work .tail .btns{gap:7px}
+ .inStory #root #work .tail .btns button{padding-inline:8px}
+ .inStory #root #work .editFoot #wordCount{font-size:14px}
+ .inStory #root #work .phoneBar{padding-inline:10px;gap:10px}
+ .inStory #root #work .phoneBar img{width:34px;height:34px}
+ .inStory #root #work .editFoot{gap:6px}
+ .inStory #root #work .editFoot button{padding-inline:6px}
+ .inStory #root #work .tail button.skipLink{padding-inline:5px}
+ .inStory #root #work .scoreCard #gradeAction{font-size:18px;padding-inline:11px}
+ .inStory #chatSheet .draftTools button{font-size:13px}
+ .inStory #chatSheet #msgs{padding:9px}
+ .inStory #chatSheet .compose{margin:4px 9px 10px}
+ .inStory #chatSheet .compose .row{gap:2px}
+}
+@media(max-width:365px){
+ .inStory #root .sceneTitle img{width:28px;height:28px}
+ .inStory #root .sceneTitle{gap:6px}
+ .inStory #root .sceneTitle .chooseTask{font-size:13px;padding-inline:4px}
+ .inStory #chatSheet .coachBrand img{width:32px;height:32px}
+ .inStory #chatSheet .draftTools button{font-size:12px}
+ .inStory #root .editFoot .inkSpark{display:none}
+ .inStory #root #work .editFoot #wordCount{margin-right:auto}
+ .inStory #root #work .editFoot button{font-size:13px;padding-inline:4px}
+ .inStory #root #work .primary{padding-inline:9px}
+}
+@media(max-width:850px) and (max-height:540px){
+ .inStory #chatSheet .chathead{padding-block:3px;min-height:40px}
+ .inStory #chatSheet .compose #input{height:29px;min-height:25px}
+ .inStory #chatSheet .draftTools{padding-block:1px}
+ .inStory #chatSheet .coachBrand img{width:35px;height:35px}
+}
+@media print{
+ .inStory .storySky,.inStory .groveTop,.inStory .phoneBar,.inStory button,.inStory footer,.inStory .chat{display:none!important}
+ .inStory #root #work,.inStory #root #work>.rightCol{display:block;margin:0}
+ .inStory #root #work .panel{box-shadow:none;background:#fff;border:0}
+}
